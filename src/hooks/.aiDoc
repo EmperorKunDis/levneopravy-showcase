@@ -5,60 +5,22 @@ files: 2
 stack: React hooks, TypeScript
 
 @EXPORTS
-index.ts: useWindowManager — barrel export
-useWindowManager.ts: useWindowManager — Core window state management hook
+useWindowManager.ts: useWindowManager — core window state management
+index.ts: — barrel
 
 @FUNCTIONS
 useWindowManager(windowConfigs:WindowConfig[]) → UseWindowManagerReturn
-  purpose: Manages all window states, z-index ordering, and actions
+  purpose: Manages window lifecycle, z-index, actions (open/close/minimize/restore/focus)
   side-effects: none (pure React state)
   called-by: components/Desktop.tsx
 
-openWindow(id:string) → void
-  purpose: Open window, deactivate others, assign highest z-index
-  side-effects: none
-  called-by: internal (via actions)
-
-closeWindow(id:string) → void
-  purpose: Close window (set to closed state)
-  side-effects: none
-  called-by: internal (via actions)
-
-minimizeWindow(id:string) → void
-  purpose: Minimize open window (preserves z-index)
-  side-effects: none
-  called-by: internal (via actions)
-
-restoreWindow(id:string) → void
-  purpose: Restore minimized window with new highest z-index
-  side-effects: none
-  called-by: internal (via actions)
-
-focusWindow(id:string) → void
-  purpose: Activate window and bring to front
-  side-effects: none
-  called-by: internal (via actions)
-
-deactivateAll() → void
-  purpose: Deactivate all windows (desktop background click)
-  side-effects: none
-  called-by: internal (via actions)
-
-createActions(windowId:string) → WindowActions
-  purpose: Factory for per-window action objects
-  side-effects: none
-  called-by: internal
-
 @INTERFACES
-UseWindowManagerReturn: WindowManagerCore = { windows: Map<string, WindowInstance>, openWindow, closeWindow, minimizeWindow, restoreWindow, focusWindow, deactivateAll }
-
-@DEPENDENCIES
-internal: ../types (WindowConfig, WindowState, WindowActions, WindowInstance, UseWindowManagerReturn, createClosedState, createOpenState, createMinimizedState, isWindowOpen, isWindowMinimized)
-external: react
+UseWindowManagerReturn: { windows: Map<string,WindowInstance>, openWindow, closeWindow, minimizeWindow, restoreWindow, focusWindow, deactivateAll }
 
 @STANDARDS
-- State stored as Map<string, WindowState> keyed by window ID
-- Z-index managed via useRef counter (monotonically increasing)
-- State transitions enforce state machine rules (closed→open, open→minimized, minimized→open)
-- Only one window active at a time
-- useMemo builds complete WindowInstance map from configs + states + actions
+- State: useState<Map<string,WindowState>> initialized all closed
+- Z-index: useRef counter (monotonically increasing)
+- Functional state updates (avoid stale closures)
+- State machine: closed→open, open→minimized, minimized→open
+- One active window at a time
+- useMemo builds WindowInstance map from configs+states+actions

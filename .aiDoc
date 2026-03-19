@@ -1,32 +1,29 @@
 @META
 dir: my-desktop
 updated: 2026-03-19
-files: 7
-stack: React 18, TypeScript 5.5, Vite 5, Tailwind CSS 3.4, PostCSS, Autoprefixer
+files: 10
+stack: React 18, TypeScript 5.5, Vite 5, Tailwind CSS 3.4, Framer Motion 12, PostCSS
 
 @EXPORTS
-package.json: — desktop-ui v0.1.0 project config (MIT, author: Renato Costa)
-vite.config.ts: — Vite config with React plugin, @ alias → /src
-tailwind.config.js: — Tailwind content paths: index.html + src/**
-tsconfig.json: — Strict TS, ES2020 target, bundler resolution, @ path alias
-postcss.config.js: — PostCSS with tailwindcss + autoprefixer
-
-@VARS_CONSTANTS
-@ (path alias): string = "./src/*" — import shortcut for src directory
+package.json: desktop-ui v0.1.0 — ESM, MIT, React+Vite desktop simulator
+index.html: — SPA entry, mounts to #root
+vite.config.ts: — React plugin + @ alias → /src
+tailwind.config.js: — content: index.html + src/**
+tsconfig.json: — strict TS, ES2020, bundler resolution, @/* alias
+postcss.config.js: — tailwindcss + autoprefixer
 
 @PROCESSES
-Dev: npm run dev → Vite dev server → hot reload
-Build: npm run build → tsc -b → vite build → dist/
-Preview: npm run preview → Vite preview server
-
-@INTERFACES
-scripts: { dev, build, preview, lint }
+Dev: npm run dev → Vite HMR → localhost
+Build: npm run build → tsc -b && vite build → dist/
+Routing: main.tsx → hash check → #broll=BRollApp(lazy) | default=App(Desktop)
 
 @DEPENDENCIES
-external: react@^18.3, react-dom@^18.3, @vitejs/plugin-react@^4.3, typescript@^5.5, vite@^5.4, tailwindcss@^3.4, autoprefixer@^10.4, postcss@^8.4
+external: react@^18.3, react-dom@^18.3, framer-motion@^12.38
+devDeps: @vitejs/plugin-react, autoprefixer, postcss, tailwindcss@^3.4, typescript@^5.5, vite@^5.4
 
 @STANDARDS
-- ESM modules (type: "module" in package.json)
-- Strict TypeScript config with noUnusedLocals/Parameters
-- Path alias @/* → src/*
-- Tailwind CSS for all styling
+- ESM ("type": "module")
+- Path alias: @ → /src (vite.config + tsconfig)
+- 'use client' on all stateful components (Next.js compat)
+- Barrel exports via index.ts per directory
+- Two modes: Desktop simulator (default) + B-Roll presenter (#broll)

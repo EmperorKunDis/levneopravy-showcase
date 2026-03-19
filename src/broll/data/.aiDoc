@@ -1,0 +1,31 @@
+@META
+dir: my-desktop/src/broll/data
+updated: 2026-03-19
+files: 8
+stack: TypeScript (pure data)
+
+@EXPORTS
+chartData.ts: nasdaqData | housingData | nvidiaData | azureRevenueData | nvidiaCrashAnnotation | nasdaqAnnotation — chart datasets
+chatData.ts: airCanadaMessages | airCanadaVerdict | dpdMessages | dpdVerdict — chatbot conversation data
+examData.ts: gpt4ExamScores | gpt4ExamTitle | gpt4ExamSubtitle — GPT-4 exam percentile scores
+tweetData.ts: aiHypeTweets | tweetWallTitle | tweetWallSubtitle — 12 fake AI tweets with sentiment
+crmData.ts: CRMField | crmFields — 7 CRM form fields with staggered delays
+invoiceData.ts: InvoiceRow | invoiceRows — 6 sample extracted invoices (Alza, Google Cloud, O2...)
+mythData.ts: MythInfo | myths — 10 myth titles (number, title, shortTitle)
+promptData.ts: PromptExample | badPrompt | goodPrompt — bad vs good prompt comparison
+
+@INTERFACES
+ChartPoint: { x, y, label? }
+BarDataItem: { label, value, color? }
+ChatMessage: { role: "user"|"bot", text, delay? }
+TweetData: { author, handle, text, likes, sentiment }
+CRMField: { label, value, delay }
+InvoiceRow: { id, vendor, amount, date, category, confidence }
+MythInfo: { number, title, shortTitle }
+PromptExample: { prompt, response }
+
+@STANDARDS
+- Pure static data, no side effects, no imports
+- Czech language in all text content
+- Interfaces co-located with data (also re-exported from ../types where shared)
+- Data matches real-world references (NASDAQ crash, NVIDIA stock, GPT-4 scores)

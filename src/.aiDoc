@@ -2,36 +2,32 @@
 dir: my-desktop/src
 updated: 2026-03-19
 files: 4
-stack: React, TypeScript, Tailwind CSS
+stack: React 18, TypeScript, Tailwind CSS, Framer Motion
 
 @EXPORTS
-index.ts: Desktop, Window, DesktopIcon, useWindowManager, DesktopProvider, useDesktopContext, useWindow, ThemeProvider, useTheme, useThemeOptional, darkTheme, lightTheme — Full public API barrel export
-App.tsx: App (default) — Demo app with Praut.cz desktop config
-main.tsx: — React DOM entry point, renders <App />
-index.css: — Tailwind base/components/utilities + global reset
+main.tsx: — entry point, hash routing: default=App, #broll=BRollApp (lazy loaded)
+App.tsx: App (default) — demo desktop: 4 windows (praut.cz/about/github/terminal) + 4 icons
+index.css: — Tailwind base/components/utilities + full-viewport global reset
+index.ts: — library barrel: 60+ exports (components, hooks, contexts, types, validators, guards)
 
 @FUNCTIONS
-App() → JSX.Element
-  purpose: Demo desktop with 4 windows (praut, about, github, terminal)
+App() → JSX
+  purpose: Demo desktop with Praut.cz portfolio windows
   side-effects: none
   called-by: main.tsx
 
-@PROCESSES
-AppBoot: main.tsx → createRoot → <App /> → <Desktop config={demoConfig} />
-
-@INTERFACES
-demoConfig: DesktopConfig = { windows: [praut|about|github|terminal], icons: [4], darkBackground: unsplash, lightBackground: unsplash, iconLayout: top-left|vertical, autoOpenWindow: 'praut' }
+@VARS_CONSTANTS
+demoConfig: DesktopConfig — 4 windows, 4 icons, Unsplash bg, top-left vertical layout, autoOpen: 'praut'
 
 @DEPENDENCIES
-internal: ./components, ./hooks, ./contexts, ./types
-external: react, react-dom
+internal: ./components, ./hooks, ./contexts, ./types, ./broll
 
 @STANDARDS
-- index.ts is library barrel — re-exports everything for consumers
-- App.tsx is demo-only, not part of library exports
-- All components use 'use client' directive (Next.js compat)
-- Inline SVG icons (no icon library dependency)
+- index.ts is library API — re-exports everything for consumers
+- App.tsx is demo-only, not part of library
+- All components use 'use client' directive
+- Inline SVG icons (no icon library)
 
 @WARNINGS
-- App.tsx contains hardcoded personal data (Martin Svanda, Praut s.r.o., social links)
+- App.tsx hardcodes personal data (Martin Svanda, Praut s.r.o., social links)
 - External Unsplash images as backgrounds (network dependency)

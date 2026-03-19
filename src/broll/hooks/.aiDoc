@@ -1,0 +1,37 @@
+@META
+dir: my-desktop/src/broll/hooks
+updated: 2026-03-19
+files: 4
+stack: React hooks, TypeScript
+
+@EXPORTS
+useSlideAnimation.ts: useSlideAnimation — delayed animation gate based on isActive
+useTypingEffect.ts: useTypingEffect — sequential chat message reveal simulation
+useCountUp.ts: useCountUp — animated number counter (0→target, easeOutCubic)
+useSequentialReveal.ts: useSequentialReveal — incremental step reveal at fixed intervals
+
+@FUNCTIONS
+useSlideAnimation(isActive:boolean, delay?:number=0) → boolean
+  purpose: Returns true after delay when isActive, resets on deactivate
+  side-effects: setTimeout
+  called-by: all slide components
+
+useTypingEffect(messages:ChatMessage[], isActive:boolean, baseDelay?:number=800) → {visibleMessages, isTyping, isDone}
+  purpose: Simulates sequential chat message typing
+  side-effects: setTimeout chain
+  called-by: AirCanadaChatbot, DPDChatbot
+
+useCountUp(target:number, isActive:boolean, duration?:number=2000, delay?:number=0) → number
+  purpose: Animates number 0→target with easeOutCubic via rAF
+  side-effects: requestAnimationFrame loop
+  called-by: InvoiceExtraction
+
+useSequentialReveal(totalSteps:number, isActive:boolean, interval?:number=800, initialDelay?:number=500) → number
+  purpose: Reveals N steps one-by-one at interval
+  side-effects: setTimeout chain
+  called-by: PipelineFlow
+
+@STANDARDS
+- All hooks reset state when isActive becomes false
+- All use cleanup functions (clearTimeout/cancelAnimationFrame)
+- Pure animation primitives — no DOM side effects
