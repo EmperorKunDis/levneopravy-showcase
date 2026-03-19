@@ -1,10 +1,26 @@
-import React from 'react'
-import ReactDOM from 'react-dom/client'
-import App from './App'
-import './index.css'
+import React, { lazy, Suspense } from "react";
+import ReactDOM from "react-dom/client";
+import App from "./App";
+import "./index.css";
 
-ReactDOM.createRoot(document.getElementById('root')!).render(
+const BRollApp = lazy(() => import("./broll/BRollApp"));
+
+const isBRoll = window.location.hash === "#broll";
+
+ReactDOM.createRoot(document.getElementById("root")!).render(
   <React.StrictMode>
-    <App />
+    {isBRoll ? (
+      <Suspense
+        fallback={
+          <div className="w-screen h-screen bg-black flex items-center justify-center text-white/30">
+            Loading...
+          </div>
+        }
+      >
+        <BRollApp />
+      </Suspense>
+    ) : (
+      <App />
+    )}
   </React.StrictMode>,
-)
+);

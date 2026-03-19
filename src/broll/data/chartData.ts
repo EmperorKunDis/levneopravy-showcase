@@ -1,0 +1,72 @@
+import { ChartPoint, BarDataItem } from "../types";
+
+// NASDAQ Composite 1995-2002 (dot-com bubble)
+export const nasdaqData: ChartPoint[] = [
+  { x: 1995, y: 1000, label: "1995" },
+  { x: 1996, y: 1300 },
+  { x: 1997, y: 1570 },
+  { x: 1998, y: 2200 },
+  { x: 1999, y: 4000, label: "1999" },
+  { x: 2000, y: 5048, label: "Peak: 5,048" },
+  { x: 2001, y: 2000 },
+  { x: 2002, y: 1114, label: "2002: 1,114" },
+];
+
+// US Housing Index 2004-2012 (normalized to peak=100)
+export const housingData: ChartPoint[] = [
+  { x: 2004, y: 72, label: "2004" },
+  { x: 2005, y: 88 },
+  { x: 2006, y: 100, label: "Peak 2006" },
+  { x: 2007, y: 94 },
+  { x: 2008, y: 78, label: "Crisis" },
+  { x: 2009, y: 68 },
+  { x: 2010, y: 65 },
+  { x: 2011, y: 62 },
+  { x: 2012, y: 64, label: "-33%" },
+];
+
+// Nvidia stock price 2023-2025 (simplified monthly)
+export const nvidiaData: ChartPoint[] = [
+  { x: 0, y: 140, label: "Jan 2023" },
+  { x: 1, y: 180 },
+  { x: 2, y: 220 },
+  { x: 3, y: 280 },
+  { x: 4, y: 350 },
+  { x: 5, y: 420 },
+  { x: 6, y: 480, label: "Jun 2024" },
+  { x: 7, y: 520 },
+  { x: 8, y: 600 },
+  { x: 9, y: 740 },
+  { x: 10, y: 850 },
+  { x: 11, y: 950 },
+  { x: 12, y: 1050 },
+  { x: 13, y: 1180 },
+  { x: 14, y: 1350 },
+  { x: 15, y: 1490, label: "Peak" },
+  { x: 16, y: 1200 },
+  { x: 17, y: 1100, label: "-$279B" },
+];
+
+// Microsoft Azure AI revenue (quarterly, billions)
+export const azureRevenueData: BarDataItem[] = [
+  { label: "Q1 2023", value: 21.5, color: "#3b82f6" },
+  { label: "Q2 2023", value: 22.1, color: "#3b82f6" },
+  { label: "Q3 2023", value: 23.4, color: "#3b82f6" },
+  { label: "Q4 2023", value: 25.9, color: "#60a5fa" },
+  { label: "Q1 2024", value: 28.5, color: "#60a5fa" },
+  { label: "Q2 2024", value: 31.8, color: "#818cf8" },
+  { label: "Q3 2024", value: 35.1, color: "#818cf8" },
+  { label: "Q4 2024", value: 38.9, color: "#a78bfa" },
+];
+
+export const nvidiaCrashAnnotation = {
+  text: "Biggest single-day loss in US stock history",
+  value: "$279 billion",
+};
+
+export const nasdaqAnnotation = {
+  peakLabel: "Dot-com Peak",
+  crashLabel: "78% decline",
+  peakValue: "5,048",
+  bottomValue: "1,114",
+};

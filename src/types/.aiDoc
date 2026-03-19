@@ -1,0 +1,105 @@
+@META
+dir: my-desktop/src/types
+updated: 2026-03-19
+files: 1
+stack: TypeScript
+
+@EXPORTS
+index.ts: WindowType, FixedDimensions, BreakpointDimensions, ResponsiveDimensions, WindowDimensions, WindowConfig, AppWindowConfig, BrowserWindowConfig, DesktopIconConfig, ColorBackground, ImageBackground, GradientBackground, BackgroundConfig, IconLayoutConfig, DesktopConfig, ClosedWindowState, OpenWindowState, MinimizedWindowState, WindowState, WindowActions, WindowInstance, WindowManagerCore, DesktopContextValue, UseWindowManagerReturn, DesktopProps, WindowComponentProps, DesktopIconComponentProps, ValidationResult — All type definitions + type guards + validators
+
+@FUNCTIONS
+isResponsiveDimensions(dims:WindowDimensions) → dims is ResponsiveDimensions
+  purpose: Type guard for responsive dimensions
+  side-effects: none
+  called-by: external consumers
+
+isFixedDimensions(dims:WindowDimensions) → dims is FixedDimensions
+  purpose: Type guard for fixed dimensions
+  side-effects: none
+  called-by: external consumers
+
+isAppWindow(config:WindowConfig) → config is AppWindowConfig
+  purpose: Type guard for app window config
+  side-effects: none
+  called-by: components/Window.tsx
+
+isBrowserWindow(config:WindowConfig) → config is BrowserWindowConfig
+  purpose: Type guard for browser window config
+  side-effects: none
+  called-by: components/Window.tsx, components/Desktop.tsx
+
+isWindowClosed(state:WindowState) → state is ClosedWindowState
+  purpose: Type guard for closed state
+  side-effects: none
+  called-by: external consumers
+
+isWindowOpen(state:WindowState) → state is OpenWindowState
+  purpose: Type guard for open state
+  side-effects: none
+  called-by: hooks/useWindowManager.ts, components/Desktop.tsx, components/Window.tsx
+
+isWindowMinimized(state:WindowState) → state is MinimizedWindowState
+  purpose: Type guard for minimized state
+  side-effects: none
+  called-by: hooks/useWindowManager.ts, components/Desktop.tsx, components/Window.tsx
+
+createClosedState() → ClosedWindowState
+  purpose: Factory for closed state
+  side-effects: none
+  called-by: hooks/useWindowManager.ts
+
+createOpenState(isActive?:boolean, isMaximized?:boolean, zIndex?:number) → OpenWindowState
+  purpose: Factory for open state
+  side-effects: none
+  called-by: hooks/useWindowManager.ts
+
+createMinimizedState(zIndex?:number) → MinimizedWindowState
+  purpose: Factory for minimized state
+  side-effects: none
+  called-by: hooks/useWindowManager.ts
+
+validateDesktopConfig(config:DesktopConfig) → ValidationResult
+  purpose: Validate config for duplicates, missing refs, required fields
+  side-effects: none
+  called-by: components/Desktop.tsx
+
+assertValidConfig(config:DesktopConfig) → void
+  purpose: Throws if config is invalid (dev-time fail-fast)
+  side-effects: none (throws on error)
+  called-by: external consumers
+
+@INTERFACES
+WindowType: 'app' | 'browser'
+FixedDimensions: { responsive: false, width: string, height: string, minWidth?: number, minHeight?: number, initialX?: number, initialY?: number }
+ResponsiveDimensions: { responsive: true, mobile?: BreakpointDimensions, tablet?: BreakpointDimensions, desktop?: BreakpointDimensions }
+BreakpointDimensions: { width: string, height: string, minWidth?: number, minHeight?: number, initialX?: number, initialY?: number }
+WindowDimensions: FixedDimensions | ResponsiveDimensions
+AppWindowConfig: WindowConfigBase & { type: 'app', component: ComponentType, componentProps?: Record }
+BrowserWindowConfig: WindowConfigBase & { type: 'browser', url: string, showReloadButton?: boolean, sandbox?: string, allow?: string, referrerPolicy?: ReferrerPolicy }
+WindowConfig: AppWindowConfig | BrowserWindowConfig
+DesktopIconConfig: { id, windowId, icon: ReactElement|string, label, initialX?, initialY? }
+ColorBackground: { type: 'color', color, overlay? }
+ImageBackground: { type: 'image', url, size?, position?, overlay? }
+GradientBackground: { type: 'gradient', gradient, overlay? }
+BackgroundConfig: ColorBackground | ImageBackground | GradientBackground
+IconLayoutConfig: { startPosition: 4-corners, direction: vertical|horizontal, gap: number, padding: number }
+DesktopConfig: { windows, icons, background?, darkBackground?, lightBackground?, iconLayout?, autoOpenWindow?, onReady? }
+ClosedWindowState: { status: 'closed' }
+OpenWindowState: { status: 'open', isActive, isMaximized, zIndex }
+MinimizedWindowState: { status: 'minimized', zIndex }
+WindowState: Closed | Open | Minimized
+WindowActions: { open, close, minimize, restore, maximize, unmaximize, toggleMaximize, focus }
+WindowInstance: { config, state, actions }
+WindowManagerCore: { windows: Map, openWindow, closeWindow, minimizeWindow, restoreWindow, focusWindow, deactivateAll }
+DesktopContextValue: WindowManagerCore & { getIconRef, registerIconRef, isMobile, getNextCascadeIndex }
+ValidationResult: { valid: boolean, errors: string[], warnings: string[] }
+
+@DEPENDENCIES
+external: react (ReactNode, ReactElement, ComponentType, RefObject)
+
+@STANDARDS
+- Discriminated unions for all polymorphic types (WindowConfig, BackgroundConfig, WindowState, WindowDimensions)
+- Type guards exported alongside types for runtime safety
+- State machine pattern: illegal states unrepresentable
+- Factory functions for state creation
+- Validation function checks: duplicate IDs, missing refs, required fields, orphan windows

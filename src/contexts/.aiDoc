@@ -1,0 +1,66 @@
+@META
+dir: my-desktop/src/contexts
+updated: 2026-03-19
+files: 3
+stack: React Context API, TypeScript
+
+@EXPORTS
+index.ts: DesktopProvider, useDesktopContext, useWindow, DesktopContext, ThemeProvider, useTheme, useThemeOptional, darkTheme, lightTheme — barrel export
+index.ts (types): ThemeMode, ThemeColors, Theme, ThemeContextValue, ThemeProviderProps
+DesktopContext.tsx: DesktopProvider, useDesktopContext, useWindow, DesktopContext — Window management context
+ThemeContext.tsx: ThemeProvider, useTheme, useThemeOptional, darkTheme, lightTheme — Theme context with light/dark modes
+
+@FUNCTIONS
+DesktopProvider({children, value}) → JSX.Element
+  purpose: Provides DesktopContextValue to children
+  side-effects: none
+  called-by: components/Desktop.tsx
+
+useDesktopContext() → DesktopContextValue
+  purpose: Access desktop context with safe fallback defaults
+  side-effects: none (console.warn outside provider)
+  called-by: components/Window.tsx, components/Desktop.tsx
+
+useWindow(windowId:string) → WindowInstance | undefined
+  purpose: Get specific window instance by ID
+  side-effects: none
+  called-by: external consumers
+
+ThemeProvider({children, defaultTheme}) → JSX.Element
+  purpose: Theme state management + CSS variable injection
+  side-effects: DOM (sets 10 CSS vars on document.documentElement, data-desktop-theme attr)
+  called-by: components/Desktop.tsx
+
+useTheme() → ThemeContextValue
+  purpose: Access theme context (throws outside provider)
+  side-effects: none
+  called-by: external consumers
+
+useThemeOptional() → ThemeContextValue | null
+  purpose: Access theme context (returns null outside provider)
+  side-effects: none
+  called-by: components/Desktop.tsx, components/Window.tsx
+
+@VARS_CONSTANTS
+darkTheme: ThemeColors = { windowBg: rgba(0,0,0,0.7), titleBarBg: zinc-800, border: zinc-700, ... }
+lightTheme: ThemeColors = { windowBg: rgba(255,255,255,0.9), titleBarBg: zinc-100, border: zinc-300, ... }
+
+@INTERFACES
+DesktopContextValue: extends WindowManagerCore + { getIconRef, registerIconRef, isMobile, getNextCascadeIndex }
+ThemeMode: 'light' | 'dark'
+ThemeColors: { windowBg, windowBgBlurred, titleBarBg, titleBarBgInactive, border, textPrimary, textSecondary, urlBarBg, hoverBg, overlayBg }
+Theme: { mode: ThemeMode, colors: ThemeColors }
+ThemeContextValue: { mode, colors, toggleTheme, setTheme, isDark }
+ThemeProviderProps: { children: ReactNode, defaultTheme?: ThemeMode }
+
+@DEPENDENCIES
+internal: ../types (DesktopContextValue, WindowInstance)
+external: react
+
+@STANDARDS
+- 'use client' directive on all context files
+- useDesktopContext returns safe defaults outside provider (no throw)
+- useTheme throws outside provider (strict)
+- useThemeOptional returns null outside provider (graceful)
+- CSS variables prefixed with --desktop-*
+- Theme toggle via React state (no localStorage persistence)

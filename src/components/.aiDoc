@@ -1,0 +1,84 @@
+@META
+dir: my-desktop/src/components
+updated: 2026-03-19
+files: 4
+stack: React, TypeScript, Tailwind CSS
+
+@EXPORTS
+index.ts: Desktop, DesktopProps, Window, WindowProps, DesktopIcon, DesktopIconRef, DesktopIconProps — barrel export
+Desktop.tsx: Desktop, DesktopProps — Main orchestration component
+Window.tsx: Window, WindowProps — macOS-style window with drag/resize/snap
+DesktopIcon.tsx: DesktopIcon (forwardRef), DesktopIconRef, DesktopIconProps — Draggable desktop icon
+
+@FUNCTIONS
+Desktop({config, children, className, defaultTheme}) → JSX.Element
+  purpose: Full desktop environment with windows, icons, backgrounds
+  side-effects: DOM (CSS vars via ThemeProvider), window resize listener
+  called-by: App.tsx
+
+DesktopInner({config, children, className}) → JSX.Element
+  purpose: Inner component with theme context access
+  side-effects: window resize listener, auto-open timer
+  called-by: Desktop
+
+DesktopIconWrapper({config, onClick, onRegisterRef, isMobile}) → JSX.Element
+  purpose: Registers icon ref on mount for minimize animations
+  side-effects: none
+  called-by: DesktopInner
+
+Window({config, state, actions, iconPosition, getIconPosition, isMobile, ...}) → JSX.Element | null
+  purpose: macOS-style window with drag, resize, snap, minimize/maximize
+  side-effects: DOM event listeners (mousemove, mouseup)
+  called-by: DesktopInner
+
+AppContent({config}) → JSX.Element
+  purpose: Renders user component inside app window
+  side-effects: none
+  called-by: Window
+
+BrowserContent({config, iframeRef, isLoading, error, ...}) → JSX.Element
+  purpose: Renders iframe with loading/error states
+  side-effects: none
+  called-by: Window
+
+ReloadIcon() → JSX.Element
+  purpose: Inline SVG reload icon
+  side-effects: none
+  called-by: Window
+
+parseSize(size:string) → number
+  purpose: Parse CSS size (px|vw|vh) to pixels
+  side-effects: none
+  called-by: Window
+
+@VARS_CONSTANTS
+DEFAULT_APP_DIMENSIONS: object = { width: '650px', height: '500px', minWidth: 400, minHeight: 300 }
+DEFAULT_BROWSER_DIMENSIONS: object = { width: '1000px', height: '700px', minWidth: 500, minHeight: 400 }
+CASCADE_OFFSET: number = 30 — Pixel offset per cascaded window
+
+@INTERFACES
+DesktopProps: { config: DesktopConfig, children?: ReactNode, className?: string, defaultTheme?: ThemeMode }
+WindowProps: { config: WindowConfig, state: WindowState, actions: WindowActions, iconPosition?: {x,y}, getIconPosition?: ()=>{x,y}, isMobile?: boolean, initialX?: number, initialY?: number, width?: string, height?: string }
+DesktopIconRef: { getPosition: () => {x,y} }
+DesktopIconProps: { config: DesktopIconConfig, onClick: ()=>void, className?: string }
+ResizeDirection: 'top-left' | 'top-right' | 'bottom-left' | 'bottom-right' | 'top' | 'right' | 'bottom' | 'left' | null
+DesktopIconWrapperProps: { config: DesktopIconConfig, onClick: ()=>void, onRegisterRef: fn, isMobile: boolean }
+
+@DEPENDENCIES
+internal: ../types, ../contexts/DesktopContext, ../contexts/ThemeContext, ../hooks/useWindowManager
+external: react
+
+@STANDARDS
+- 'use client' directive on all component files
+- macOS-style stoplight buttons (red/yellow/green)
+- Window snap zones: top=maximize, sides=split screen
+- 5px drag threshold to distinguish click from drag on icons
+- forwardRef + useImperativeHandle for icon position access
+- Discriminated state machine for window states (open|closed|minimized)
+- Theme-aware via useThemeOptional (graceful fallback to dark)
+
+@WARNINGS
+- Window.tsx is 1082 lines — consider splitting
+- Inline styles mixed with Tailwind classes
+- No touch/mobile drag support in Window (mouse events only)
+- Desktop.tsx casts RefObject types at context value creation
