@@ -2,6 +2,7 @@ import { motion } from "framer-motion";
 import { BRollSlideProps } from "../types";
 import { azureRevenueData } from "../data/chartData";
 import { useSlideAnimation } from "../hooks/useSlideAnimation";
+import SlideDescription from "./SlideDescription";
 
 const W = 900;
 const H = 500;
@@ -24,16 +25,16 @@ export default function AzureRevenueChart({ isActive }: BRollSlideProps) {
         animate={animate ? { opacity: 1, y: 0 } : {}}
         transition={{ duration: 0.6 }}
       >
-        <span className="text-blue-400">Microsoft</span> Intelligent Cloud
-        Revenue
+        <span className="text-blue-400">Microsoft</span> Intelligent Cloud —
+        Tržby
       </motion.h2>
       <motion.p
-        className="text-white/50 text-sm mb-6"
+        className="text-white/70 text-sm mb-6"
         initial={{ opacity: 0 }}
         animate={animate ? { opacity: 1 } : {}}
         transition={{ duration: 0.6, delay: 0.2 }}
       >
-        Quarterly revenue in billions USD — AI-driven growth
+        Čtvrtletní tržby v miliardách USD — růst tažený AI
       </motion.p>
 
       <svg viewBox={`0 0 ${W} ${H}`} className="w-[85vw] max-w-[900px]">
@@ -54,7 +55,7 @@ export default function AzureRevenueChart({ isActive }: BRollSlideProps) {
                 x={PAD.left - 10}
                 y={y + 4}
                 textAnchor="end"
-                fill="rgba(255,255,255,0.3)"
+                fill="rgba(255,255,255,0.5)"
                 fontSize={11}
               >
                 ${v}B
@@ -106,7 +107,7 @@ export default function AzureRevenueChart({ isActive }: BRollSlideProps) {
                 x={x + (barW - gap) / 2}
                 y={H - PAD.bottom + 25}
                 textAnchor="middle"
-                fill="rgba(255,255,255,0.4)"
+                fill="rgba(255,255,255,0.6)"
                 fontSize={10}
               >
                 {d.label}
@@ -129,19 +130,24 @@ export default function AzureRevenueChart({ isActive }: BRollSlideProps) {
             fontSize={20}
             fontWeight="bold"
           >
-            +81%
+            +81 %
           </text>
           <text
             x={W - PAD.right - 10}
             y={PAD.top + 28}
             textAnchor="end"
-            fill="rgba(255,255,255,0.4)"
+            fill="rgba(255,255,255,0.6)"
             fontSize={11}
           >
-            AI revenue growth
+            Růst tržeb z AI
           </text>
         </motion.g>
       </svg>
+
+      <SlideDescription
+        animate={animate}
+        text="Microsoft masivně investuje do AI přes Azure a OpenAI partnerství. Tržby rostou, ale klíčová otázka zůstává: platí zákazníci za skutečnou hodnotu, nebo jen experimentují? Udržitelnost tohoto růstu teprve ukáže čas."
+      />
     </div>
   );
 }

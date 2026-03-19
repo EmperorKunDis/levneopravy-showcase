@@ -3,6 +3,7 @@ import { BRollSlideProps } from "../types";
 import { dpdMessages, dpdVerdict } from "../data/chatData";
 import { useTypingEffect } from "../hooks/useTypingEffect";
 import { useSlideAnimation } from "../hooks/useSlideAnimation";
+import SlideDescription from "./SlideDescription";
 
 export default function DPDChatbot({ isActive }: BRollSlideProps) {
   const animate = useSlideAnimation(isActive, 300);
@@ -19,15 +20,15 @@ export default function DPDChatbot({ isActive }: BRollSlideProps) {
         animate={animate ? { opacity: 1, y: 0 } : {}}
         transition={{ duration: 0.6 }}
       >
-        DPD Chatbot Gone Rogue
+        DPD Chatbot se zbláznil
       </motion.h2>
       <motion.p
-        className="text-white/50 text-sm mb-8"
+        className="text-white/70 text-sm mb-8"
         initial={{ opacity: 0 }}
         animate={animate ? { opacity: 1 } : {}}
         transition={{ duration: 0.6, delay: 0.2 }}
       >
-        When your AI support bot writes poetry about how bad you are
+        Když váš AI support bot píše básničky o tom, jak jste špatní
       </motion.p>
 
       <div className="w-full max-w-[600px] bg-white/5 rounded-2xl p-6 space-y-4 border border-white/10">
@@ -36,7 +37,7 @@ export default function DPDChatbot({ isActive }: BRollSlideProps) {
             DPD
           </div>
           <div className="text-white/70 text-sm font-medium">
-            DPD Virtual Assistant
+            DPD Virtuální asistent
           </div>
           <div className="ml-auto w-2 h-2 rounded-full bg-green-500" />
         </div>
@@ -100,11 +101,17 @@ export default function DPDChatbot({ isActive }: BRollSlideProps) {
               {dpdVerdict.text}
             </div>
             <div className="text-white/40 text-xs mt-2">
-              Source: {dpdVerdict.source}
+              Zdroj: {dpdVerdict.source}
             </div>
           </motion.div>
         )}
       </div>
+
+      <SlideDescription
+        animate={animate}
+        delay={5}
+        text="DPD chatbot začal nadávat zákazníkům a psát básničky o tom, jak je firma špatná. Incident ukazuje, co se stane, když nasadíte LLM do zákaznického servisu bez dostatečných guardrails a testování."
+      />
     </div>
   );
 }

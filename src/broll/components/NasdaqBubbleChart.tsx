@@ -2,6 +2,7 @@ import { motion } from "framer-motion";
 import { BRollSlideProps } from "../types";
 import { nasdaqData, nasdaqAnnotation } from "../data/chartData";
 import { useSlideAnimation } from "../hooks/useSlideAnimation";
+import SlideDescription from "./SlideDescription";
 
 const W = 900;
 const H = 500;
@@ -56,12 +57,12 @@ export default function NasdaqBubbleChart({ isActive }: BRollSlideProps) {
         NASDAQ Composite
       </motion.h2>
       <motion.p
-        className="text-white/50 text-sm mb-6"
+        className="text-white/70 text-sm mb-6"
         initial={{ opacity: 0 }}
         animate={animate ? { opacity: 1 } : {}}
         transition={{ duration: 0.6, delay: 0.2 }}
       >
-        The Dot-com Bubble — 1995 to 2002
+        Dot-com bublina — 1995 až 2002
       </motion.p>
 
       <svg viewBox={`0 0 ${W} ${H}`} className="w-[85vw] max-w-[900px]">
@@ -82,7 +83,7 @@ export default function NasdaqBubbleChart({ isActive }: BRollSlideProps) {
                 x={PAD.left - 10}
                 y={y + 4}
                 textAnchor="end"
-                fill="rgba(255,255,255,0.4)"
+                fill="rgba(255,255,255,0.6)"
                 fontSize={12}
               >
                 {v.toLocaleString()}
@@ -102,7 +103,7 @@ export default function NasdaqBubbleChart({ isActive }: BRollSlideProps) {
                 x={x}
                 y={H - PAD.bottom + 30}
                 textAnchor="middle"
-                fill="rgba(255,255,255,0.4)"
+                fill="rgba(255,255,255,0.6)"
                 fontSize={12}
               >
                 {d.x}
@@ -195,6 +196,11 @@ export default function NasdaqBubbleChart({ isActive }: BRollSlideProps) {
           </motion.g>
         )}
       </svg>
+
+      <SlideDescription
+        animate={animate}
+        text="Dot-com bublina je klasický příklad technologického hype cyklu. NASDAQ vyrostl o 400 % za 5 let na vlně internetových startupů, aby pak ztratil 78 % hodnoty. Stejný vzorec — přehnané očekávání, masivní investice, bolestivá korekce — se opakuje i u AI."
+      />
     </div>
   );
 }

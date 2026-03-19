@@ -2,6 +2,7 @@ import { motion } from "framer-motion";
 import { BRollSlideProps } from "../types";
 import { housingData } from "../data/chartData";
 import { useSlideAnimation } from "../hooks/useSlideAnimation";
+import SlideDescription from "./SlideDescription";
 
 const W = 900;
 const H = 500;
@@ -50,15 +51,15 @@ export default function HousingCrisisChart({ isActive }: BRollSlideProps) {
         animate={animate ? { opacity: 1, y: 0 } : {}}
         transition={{ duration: 0.6 }}
       >
-        U.S. Housing Market
+        Americký trh s nemovitostmi
       </motion.h2>
       <motion.p
-        className="text-white/50 text-sm mb-6"
+        className="text-white/70 text-sm mb-6"
         initial={{ opacity: 0 }}
         animate={animate ? { opacity: 1 } : {}}
         transition={{ duration: 0.6, delay: 0.2 }}
       >
-        Case-Shiller Index — Peak to Crash
+        Case-Shiller Index — Od vrcholu ke krachu
       </motion.p>
 
       <svg viewBox={`0 0 ${W} ${H}`} className="w-[85vw] max-w-[900px]">
@@ -79,7 +80,7 @@ export default function HousingCrisisChart({ isActive }: BRollSlideProps) {
                 x={PAD.left - 10}
                 y={y + 4}
                 textAnchor="end"
-                fill="rgba(255,255,255,0.4)"
+                fill="rgba(255,255,255,0.6)"
                 fontSize={12}
               >
                 {v}
@@ -99,7 +100,7 @@ export default function HousingCrisisChart({ isActive }: BRollSlideProps) {
                 x={x}
                 y={H - PAD.bottom + 30}
                 textAnchor="middle"
-                fill="rgba(255,255,255,0.4)"
+                fill="rgba(255,255,255,0.6)"
                 fontSize={12}
               >
                 {d.x}
@@ -149,7 +150,7 @@ export default function HousingCrisisChart({ isActive }: BRollSlideProps) {
               fontSize={14}
               fontWeight="bold"
             >
-              Peak 2006
+              Vrchol 2006
             </text>
           </motion.g>
         )}
@@ -183,11 +184,16 @@ export default function HousingCrisisChart({ isActive }: BRollSlideProps) {
               fontSize={13}
               fontWeight="bold"
             >
-              2008 Crisis
+              Krize 2008
             </text>
           </motion.g>
         )}
       </svg>
+
+      <SlideDescription
+        animate={animate}
+        text="Realitní krize 2008 je další ukázkou, jak iracionální nadšení vede k bolestivému pádu. Ceny nemovitostí rostly na vlně levných hypoték a spekulací — stejně jako dnes rostou AI valuace na vlně hype a FOMO investorů. Vzorec se opakuje."
+      />
     </div>
   );
 }

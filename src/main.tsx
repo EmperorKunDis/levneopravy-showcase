@@ -13,7 +13,7 @@ ReactDOM.createRoot(document.getElementById("root")!).render(
       <Suspense
         fallback={
           <div className="w-screen h-screen bg-black flex items-center justify-center text-white/30">
-            Loading...
+            Načítání...
           </div>
         }
       >

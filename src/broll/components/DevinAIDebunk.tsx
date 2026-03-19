@@ -1,32 +1,34 @@
 import { motion } from "framer-motion";
 import { BRollSlideProps } from "../types";
 import { useSlideAnimation } from "../hooks/useSlideAnimation";
+import SlideDescription from "./SlideDescription";
 
 const claims = [
   {
-    claim: '"First AI Software Engineer"',
-    reality: "An AI coding assistant with a chat interface and terminal",
+    claim: '"První AI softwarový inženýr"',
+    reality: "AI asistent na kódování s chatovým rozhraním a terminálem",
     icon: "🤖",
   },
   {
-    claim: '"Resolved real GitHub issues"',
-    reality: "Demo issues were pre-prepared or trivially simple",
+    claim: '"Vyřešil reálné GitHub issues"',
+    reality: "Demo issues byly předpřipravené nebo triviálně jednoduché",
     icon: "🐛",
   },
   {
-    claim: '"13.86% on SWE-bench"',
+    claim: '"13,86 % na SWE-bench"',
     reality:
-      "Later analysis showed cherry-picked benchmarks and generous grading",
+      "Pozdější analýza ukázala cherry-picked benchmarky a velkorysé hodnocení",
     icon: "📊",
   },
   {
-    claim: '"Works autonomously for hours"',
-    reality: "Often goes in circles, requires constant human correction",
+    claim: '"Pracuje autonomně celé hodiny"',
+    reality: "Často se točí v kruhu, vyžaduje neustálé lidské opravy",
     icon: "🔄",
   },
   {
-    claim: '"$500M+ valuation"',
-    reality: "Product still in limited beta. Real-world results mixed at best.",
+    claim: '"Valuace přes 500 mil. $"',
+    reality:
+      "Produkt stále v omezené betě. Reálné výsledky přinejlepším smíšené.",
     icon: "💰",
   },
 ];
@@ -42,15 +44,15 @@ export default function DevinAIDebunk({ isActive }: BRollSlideProps) {
         animate={animate ? { opacity: 1, y: 0 } : {}}
         transition={{ duration: 0.6 }}
       >
-        Devin AI — Claims vs Reality
+        Devin AI — Sliby vs realita
       </motion.h2>
       <motion.p
-        className="text-white/50 text-sm mb-10"
+        className="text-white/70 text-sm mb-10"
         initial={{ opacity: 0 }}
         animate={animate ? { opacity: 1 } : {}}
         transition={{ duration: 0.6, delay: 0.2 }}
       >
-        The most hyped AI launch of 2024, debunked
+        Nejhypovanější AI launch roku 2024, vyvrácený
       </motion.p>
 
       <div className="w-full max-w-[800px] space-y-4">
@@ -65,7 +67,7 @@ export default function DevinAIDebunk({ isActive }: BRollSlideProps) {
             {/* Claim */}
             <div className="bg-purple-500/10 border border-purple-500/20 rounded-lg p-4 text-right">
               <div className="text-purple-300 text-xs font-bold tracking-wider mb-1">
-                CLAIM
+                SLIB
               </div>
               <div className="text-white font-medium text-sm">{item.claim}</div>
             </div>
@@ -82,14 +84,19 @@ export default function DevinAIDebunk({ isActive }: BRollSlideProps) {
 
             {/* Reality */}
             <div className="bg-white/5 border border-white/10 rounded-lg p-4">
-              <div className="text-white/40 text-xs font-bold tracking-wider mb-1">
-                REALITY
+              <div className="text-white/60 text-xs font-bold tracking-wider mb-1">
+                REALITA
               </div>
-              <div className="text-white/70 text-sm">{item.reality}</div>
+              <div className="text-white/80 text-sm">{item.reality}</div>
             </div>
           </motion.div>
         ))}
       </div>
+
+      <SlideDescription
+        animate={animate}
+        text={`Devin AI byl prezentován jako \u201Eprvní AI softwarový inženýr\u201C. Komunita odhalila, že dema byla zmanipulovaná a benchmarky cherry-picked. Valuace přes 500 mil. $ na produkt, který stále nefunguje jak slíbeno \u2014 klasická AI bublina.`}
+      />
     </div>
   );
 }

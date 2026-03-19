@@ -2,6 +2,7 @@ import { motion } from "framer-motion";
 import { BRollSlideProps } from "../types";
 import { nvidiaData, nvidiaCrashAnnotation } from "../data/chartData";
 import { useSlideAnimation } from "../hooks/useSlideAnimation";
+import SlideDescription from "./SlideDescription";
 
 const W = 900;
 const H = 500;
@@ -39,8 +40,8 @@ export default function NvidiaStockChart({ isActive }: BRollSlideProps) {
     .join(" ");
   const areaD = `${pathD} L ${points[points.length - 1].cx} ${H - PAD.bottom} L ${points[0].cx} ${H - PAD.bottom} Z`;
 
-  const peakIdx = nvidiaData.findIndex((d) => d.label === "Peak");
-  const crashIdx = nvidiaData.findIndex((d) => d.label === "-$279B");
+  const peakIdx = nvidiaData.findIndex((d) => d.label === "Vrchol");
+  const crashIdx = nvidiaData.findIndex((d) => d.label === "–279 mld. $");
 
   // Split path at peak for green/red coloring
   const risePath = points
@@ -60,15 +61,15 @@ export default function NvidiaStockChart({ isActive }: BRollSlideProps) {
         animate={animate ? { opacity: 1, y: 0 } : {}}
         transition={{ duration: 0.6 }}
       >
-        <span className="text-[#76b900]">NVIDIA</span> Stock Price
+        <span className="text-[#76b900]">NVIDIA</span> — Cena akcií
       </motion.h2>
       <motion.p
-        className="text-white/50 text-sm mb-6"
+        className="text-white/70 text-sm mb-6"
         initial={{ opacity: 0 }}
         animate={animate ? { opacity: 1 } : {}}
         transition={{ duration: 0.6, delay: 0.2 }}
       >
-        The AI chip boom — and the biggest single-day crash in history
+        AI čipový boom — a největší jednodenní krach v historii
       </motion.p>
 
       <svg viewBox={`0 0 ${W} ${H}`} className="w-[85vw] max-w-[900px]">
@@ -89,7 +90,7 @@ export default function NvidiaStockChart({ isActive }: BRollSlideProps) {
                 x={PAD.left - 10}
                 y={y + 4}
                 textAnchor="end"
-                fill="rgba(255,255,255,0.3)"
+                fill="rgba(255,255,255,0.6)"
                 fontSize={11}
               >
                 ${v}
@@ -160,7 +161,7 @@ export default function NvidiaStockChart({ isActive }: BRollSlideProps) {
               fontSize={14}
               fontWeight="bold"
             >
-              All-Time High
+              Historické maximum
             </text>
           </motion.g>
         )}
@@ -179,37 +180,43 @@ export default function NvidiaStockChart({ isActive }: BRollSlideProps) {
               fill="#ef4444"
             />
             <rect
-              x={points[crashIdx].cx - 100}
+              x={points[crashIdx].cx - 120}
               y={points[crashIdx].cy + 15}
-              width={200}
-              height={46}
+              width={240}
+              height={56}
               rx={6}
-              fill="rgba(239,68,68,0.15)"
+              fill="rgba(0,0,0,0.75)"
               stroke="#ef4444"
-              strokeWidth={1}
+              strokeWidth={1.5}
             />
             <text
               x={points[crashIdx].cx}
-              y={points[crashIdx].cy + 35}
+              y={points[crashIdx].cy + 38}
               textAnchor="middle"
               fill="#ef4444"
-              fontSize={16}
+              fontSize={18}
               fontWeight="bold"
             >
               {nvidiaCrashAnnotation.value}
             </text>
             <text
               x={points[crashIdx].cx}
-              y={points[crashIdx].cy + 53}
+              y={points[crashIdx].cy + 58}
               textAnchor="middle"
-              fill="rgba(255,255,255,0.5)"
-              fontSize={10}
+              fill="rgba(255,255,255,0.9)"
+              fontSize={13}
+              fontWeight="500"
             >
               {nvidiaCrashAnnotation.text}
             </text>
           </motion.g>
         )}
       </svg>
+
+      <SlideDescription
+        animate={animate}
+        text="NVIDIA je symbol AI boomu — její akcie vyrostly o tisíce procent díky poptávce po GPU. Ale i giganti mohou ztratit stovky miliard za den. Pokud AI nepřinese slibované výnosy, kdo zaplatí účet za přehnané valuace?"
+      />
     </div>
   );
 }

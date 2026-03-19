@@ -1,17 +1,21 @@
 import { motion } from "framer-motion";
 import { BRollSlideProps } from "../types";
 import { useSlideAnimation } from "../hooks/useSlideAnimation";
+import SlideDescription from "./SlideDescription";
 
 const fakeCases = [
   {
     name: "Varghese v. China Southern Airlines",
-    detail: "Does not exist in any legal database",
+    detail: "Neexistuje v žádné právní databázi",
   },
-  { name: "Shaboon v. EgyptAir", detail: "Completely fabricated case" },
-  { name: "Petersen v. Iran Air", detail: "No record found anywhere" },
-  { name: "Martinez v. Delta Airlines", detail: "Fictional citation" },
-  { name: "Kim v. Avianca", detail: "Made up by ChatGPT" },
-  { name: "Miller v. United Airlines", detail: "Never filed in any court" },
+  { name: "Shaboon v. EgyptAir", detail: "Kompletně vymyšlený případ" },
+  { name: "Petersen v. Iran Air", detail: "Nikde nenalezen žádný záznam" },
+  { name: "Martinez v. Delta Airlines", detail: "Fiktivní citace" },
+  { name: "Kim v. Avianca", detail: "Vymyšleno ChatGPT" },
+  {
+    name: "Miller v. United Airlines",
+    detail: "Nikdy nebyl podán u žádného soudu",
+  },
 ];
 
 export default function MataVAviancaCase({ isActive }: BRollSlideProps) {
@@ -28,12 +32,13 @@ export default function MataVAviancaCase({ isActive }: BRollSlideProps) {
         Mata v. Avianca Airlines
       </motion.h2>
       <motion.p
-        className="text-white/50 text-sm mb-10"
+        className="text-white/70 text-sm mb-10"
         initial={{ opacity: 0 }}
         animate={animate ? { opacity: 1 } : {}}
         transition={{ duration: 0.6, delay: 0.2 }}
       >
-        Lawyer used ChatGPT for legal research. It hallucinated 6 fake cases.
+        Právník použil ChatGPT pro právní rešerši. Ten vymyslel 6 falešných
+        případů.
       </motion.p>
 
       <div className="w-full max-w-[750px] space-y-3">
@@ -46,7 +51,7 @@ export default function MataVAviancaCase({ isActive }: BRollSlideProps) {
             transition={{ delay: 0.5 + i * 0.2, duration: 0.4 }}
           >
             {/* Citation number */}
-            <div className="text-white/20 font-mono text-xs w-6 shrink-0">
+            <div className="text-white/40 font-mono text-xs w-6 shrink-0">
               [{i + 1}]
             </div>
 
@@ -55,7 +60,7 @@ export default function MataVAviancaCase({ isActive }: BRollSlideProps) {
               <div className="text-white font-medium text-sm italic">
                 {c.name}
               </div>
-              <div className="text-white/40 text-xs">{c.detail}</div>
+              <div className="text-white/60 text-xs">{c.detail}</div>
             </div>
 
             {/* FABRICATED stamp */}
@@ -70,7 +75,7 @@ export default function MataVAviancaCase({ isActive }: BRollSlideProps) {
               }}
             >
               <div className="border-2 border-red-500 text-red-500 text-[10px] font-bold tracking-widest px-3 py-1 rounded-sm uppercase">
-                Fabricated
+                Vymyšleno
               </div>
             </motion.div>
           </motion.div>
@@ -84,14 +89,20 @@ export default function MataVAviancaCase({ isActive }: BRollSlideProps) {
         animate={animate ? { opacity: 1, y: 0 } : {}}
         transition={{ delay: 2.5, duration: 0.6 }}
       >
-        <div className="text-red-400 font-bold text-sm">OUTCOME</div>
+        <div className="text-red-400 font-bold text-sm">DOPAD</div>
         <div className="text-white/70 text-sm mt-1">
-          Lawyer sanctioned by federal judge. $5,000 fine. Cases dismissed.
+          Právník potrestán federálním soudcem. Pokuta 5 000 $. Případy
+          zamítnuty.
         </div>
-        <div className="text-white/40 text-xs mt-2">
-          "Unprecedented circumstances" — Judge P. Kevin Castel, June 2023
+        <div className="text-white/60 text-xs mt-2">
+          „Bezprecedentní okolnosti" — soudce P. Kevin Castel, červen 2023
         </div>
       </motion.div>
+
+      <SlideDescription
+        animate={animate}
+        text={`Právník nechal ChatGPT napsat právní podání a neověřil výsledky. Všech 6 citovaných případů bylo vymyšlených. Varovný příklad \u201Ehalucinací\u201C AI a slepé důvěry v technologii \u2014 důkaz, že AI vyžaduje lidskou kontrolu.`}
+      />
     </div>
   );
 }

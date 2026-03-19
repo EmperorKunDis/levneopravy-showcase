@@ -6,6 +6,7 @@ import {
   tweetWallSubtitle,
 } from "../data/tweetData";
 import { useSlideAnimation } from "../hooks/useSlideAnimation";
+import SlideDescription from "./SlideDescription";
 
 const sentimentColors = {
   positive: {
@@ -51,7 +52,7 @@ export default function TweetWall({ isActive }: BRollSlideProps) {
           </div>
           <div>
             <div className="text-white text-xs font-medium">{tweet.author}</div>
-            <div className="text-white/30 text-[10px]">{tweet.handle}</div>
+            <div className="text-white/50 text-[10px]">{tweet.handle}</div>
           </div>
           <div
             className={`ml-auto text-[9px] font-bold px-1.5 py-0.5 rounded ${colors.badge}`}
@@ -59,10 +60,10 @@ export default function TweetWall({ isActive }: BRollSlideProps) {
             {tweet.sentiment.toUpperCase()}
           </div>
         </div>
-        <div className="text-white/70 text-sm leading-relaxed mb-2">
+        <div className="text-white/80 text-sm leading-relaxed mb-2">
           {tweet.text}
         </div>
-        <div className="text-white/20 text-xs">{tweet.likes} likes</div>
+        <div className="text-white/40 text-xs">{tweet.likes} likes</div>
       </motion.div>
     );
   };
@@ -78,7 +79,7 @@ export default function TweetWall({ isActive }: BRollSlideProps) {
         {tweetWallTitle}
       </motion.h2>
       <motion.p
-        className="text-white/50 text-sm mb-8"
+        className="text-white/70 text-sm mb-8"
         initial={{ opacity: 0 }}
         animate={animate ? { opacity: 1 } : {}}
         transition={{ duration: 0.6, delay: 0.2 }}
@@ -94,6 +95,11 @@ export default function TweetWall({ isActive }: BRollSlideProps) {
           {col2.map((t, i) => renderTweet(t, i, 0.5))}
         </div>
       </div>
+
+      <SlideDescription
+        animate={animate}
+        text={`Sociální sítě jsou plné extrémních názorů na AI \u2014 od \u201Enahradí všechny programátory\u201C po \u201Eje to jen autokomplit\u201C. Realita je někde uprostřed, ale hype a strach generují víc kliků než nuancované hodnocení.`}
+      />
     </div>
   );
 }

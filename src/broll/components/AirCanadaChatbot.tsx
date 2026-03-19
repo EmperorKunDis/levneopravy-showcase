@@ -3,6 +3,7 @@ import { BRollSlideProps } from "../types";
 import { airCanadaMessages, airCanadaVerdict } from "../data/chatData";
 import { useTypingEffect } from "../hooks/useTypingEffect";
 import { useSlideAnimation } from "../hooks/useSlideAnimation";
+import SlideDescription from "./SlideDescription";
 
 export default function AirCanadaChatbot({ isActive }: BRollSlideProps) {
   const animate = useSlideAnimation(isActive, 300);
@@ -19,15 +20,15 @@ export default function AirCanadaChatbot({ isActive }: BRollSlideProps) {
         animate={animate ? { opacity: 1, y: 0 } : {}}
         transition={{ duration: 0.6 }}
       >
-        Air Canada Chatbot
+        Chatbot Air Canada
       </motion.h2>
       <motion.p
-        className="text-white/50 text-sm mb-8"
+        className="text-white/70 text-sm mb-8"
         initial={{ opacity: 0 }}
         animate={animate ? { opacity: 1 } : {}}
         transition={{ duration: 0.6, delay: 0.2 }}
       >
-        When AI gives legally binding wrong advice
+        Když AI dá právně závaznou špatnou radu
       </motion.p>
 
       <div className="w-full max-w-[600px] bg-white/5 rounded-2xl p-6 space-y-4 border border-white/10">
@@ -37,7 +38,7 @@ export default function AirCanadaChatbot({ isActive }: BRollSlideProps) {
             AC
           </div>
           <div className="text-white/70 text-sm font-medium">
-            Air Canada Support Bot
+            Podpora Air Canada — Bot
           </div>
           <div className="ml-auto w-2 h-2 rounded-full bg-green-500" />
         </div>
@@ -109,6 +110,12 @@ export default function AirCanadaChatbot({ isActive }: BRollSlideProps) {
           </motion.div>
         )}
       </div>
+
+      <SlideDescription
+        animate={animate}
+        delay={5}
+        text="Air Canada musela zaplatit odškodné za falešný slib svého chatbota. Soud rozhodl, že firma zodpovídá za výstupy své AI — precedent ukazující právní rizika nasazení AI bez dostatečného testování a guardrails."
+      />
     </div>
   );
 }

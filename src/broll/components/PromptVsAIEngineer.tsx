@@ -1,43 +1,44 @@
 import { motion } from "framer-motion";
 import { BRollSlideProps } from "../types";
 import { useSlideAnimation } from "../hooks/useSlideAnimation";
+import SlideDescription from "./SlideDescription";
 
 const timeline = [
   {
     year: "2023",
     role: "Prompt Engineer",
     description:
-      "Write better prompts, get better results. $300K salaries posted on LinkedIn.",
+      "Piš lepší prompty, dostaneš lepší výsledky. Na LinkedInu nabídky s platem 300 tisíc dolarů.",
     hype: 95,
     color: "#ef4444",
-    status: "PEAK HYPE",
+    status: "VRCHOL HYPE",
   },
   {
     year: "2024",
     role: "AI Engineer",
     description:
-      "Build RAG pipelines, fine-tune models, integrate APIs. Actual engineering required.",
+      "Stavění RAG pipeline, fine-tuning modelů, integrace API. Vyžaduje skutečný engineering.",
     hype: 60,
     color: "#f59e0b",
-    status: "REALITY CHECK",
+    status: "STŘET S REALITOU",
   },
   {
     year: "2025",
     role: "ML / Software Engineer",
     description:
-      "AI becomes a tool, not a title. Engineers who understand fundamentals + AI win.",
+      "AI se stává nástrojem, ne titulem. Vyhrávají inženýři, kteří rozumí základům + AI.",
     hype: 35,
     color: "#22c55e",
-    status: "NORMALIZATION",
+    status: "NORMALIZACE",
   },
   {
     year: "2026",
-    role: "Engineer (with AI)",
+    role: "Inženýr (s AI)",
     description:
-      "Every engineer uses AI. 'AI Engineer' becomes as redundant as 'Internet Engineer'.",
+      "Každý inženýr používá AI. 'AI Engineer' je stejně zbytečný titul jako 'Internet Engineer'.",
     hype: 15,
     color: "#3b82f6",
-    status: "INTEGRATION",
+    status: "INTEGRACE",
   },
 ];
 
@@ -52,15 +53,15 @@ export default function PromptVsAIEngineer({ isActive }: BRollSlideProps) {
         animate={animate ? { opacity: 1, y: 0 } : {}}
         transition={{ duration: 0.6 }}
       >
-        The "AI Engineer" Evolution
+        Evoluce „AI Inženýra"
       </motion.h2>
       <motion.p
-        className="text-white/50 text-sm mb-12"
+        className="text-white/70 text-sm mb-12"
         initial={{ opacity: 0 }}
         animate={animate ? { opacity: 1 } : {}}
         transition={{ duration: 0.6, delay: 0.2 }}
       >
-        From prompt whisperer to actually useful
+        Od prompt šeptače k opravdu užitečné roli
       </motion.p>
 
       <div className="w-full max-w-[800px] relative">
@@ -109,13 +110,13 @@ export default function PromptVsAIEngineer({ isActive }: BRollSlideProps) {
                     {item.status}
                   </span>
                 </div>
-                <div className="text-white/60 text-sm mb-3">
+                <div className="text-white/80 text-sm mb-3">
                   {item.description}
                 </div>
 
                 {/* Hype meter */}
                 <div className="flex items-center gap-2">
-                  <span className="text-white/30 text-xs">Hype</span>
+                  <span className="text-white/50 text-xs">Hype</span>
                   <div className="flex-1 h-2 bg-white/5 rounded-full overflow-hidden">
                     <motion.div
                       className="h-full rounded-full"
@@ -125,7 +126,7 @@ export default function PromptVsAIEngineer({ isActive }: BRollSlideProps) {
                       transition={{ duration: 0.8, delay: 0.8 + i * 0.3 }}
                     />
                   </div>
-                  <span className="text-white/30 text-xs w-8">
+                  <span className="text-white/50 text-xs w-8">
                     {item.hype}%
                   </span>
                 </div>
@@ -134,6 +135,11 @@ export default function PromptVsAIEngineer({ isActive }: BRollSlideProps) {
           ))}
         </div>
       </div>
+
+      <SlideDescription
+        animate={animate}
+        text={`Titul \u201EPrompt Engineer\u201C za 300 tisíc dolarů ročně byl vrcholem AI hype. Realita je střízlivější \u2014 AI se stává běžným nástrojem, ne celou profesí. Vyhrají ti, kdo kombinují solidní inženýrské základy s AI jako nástrojem.`}
+      />
     </div>
   );
 }

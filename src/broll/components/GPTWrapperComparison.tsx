@@ -1,45 +1,46 @@
 import { motion } from "framer-motion";
 import { BRollSlideProps } from "../types";
 import { useSlideAnimation } from "../hooks/useSlideAnimation";
+import SlideDescription from "./SlideDescription";
 
 const wrappers = [
   {
     name: "Jasper AI",
-    price: "$49/mo",
-    what: "GPT wrapper for marketing copy",
-    raised: "$125M",
+    price: "49 $/měs.",
+    what: "GPT wrapper na marketingové texty",
+    raised: "125 mil. $",
   },
   {
     name: "Copy.ai",
-    price: "$36/mo",
-    what: "GPT wrapper for content",
-    raised: "$13.9M",
+    price: "36 $/měs.",
+    what: "GPT wrapper na obsah",
+    raised: "13,9 mil. $",
   },
   {
     name: "Writesonic",
-    price: "$19/mo",
-    what: "GPT wrapper for articles",
-    raised: "$2.6M",
+    price: "19 $/měs.",
+    what: "GPT wrapper na články",
+    raised: "2,6 mil. $",
   },
   {
     name: "Rytr",
-    price: "$9/mo",
-    what: "GPT wrapper for short-form",
-    raised: "$1.6M",
+    price: "9 $/měs.",
+    what: "GPT wrapper na krátké texty",
+    raised: "1,6 mil. $",
   },
 ];
 
 const chatgpt = {
   name: "ChatGPT Plus",
-  price: "$20/mo",
+  price: "20 $/měs.",
   features: [
     "GPT-4o",
     "DALL-E 3",
-    "Browse",
-    "Code Interpreter",
-    "Custom GPTs",
-    "Vision",
-    "Plugins",
+    "Prohlížení webu",
+    "Interpret kódu",
+    "Vlastní GPTs",
+    "Vidění (Vision)",
+    "Pluginy",
   ],
 };
 
@@ -54,15 +55,15 @@ export default function GPTWrapperComparison({ isActive }: BRollSlideProps) {
         animate={animate ? { opacity: 1, y: 0 } : {}}
         transition={{ duration: 0.6 }}
       >
-        The GPT Wrapper Problem
+        Problém GPT wrapperů
       </motion.h2>
       <motion.p
-        className="text-white/50 text-sm mb-10"
+        className="text-white/70 text-sm mb-10"
         initial={{ opacity: 0 }}
         animate={animate ? { opacity: 1 } : {}}
         transition={{ duration: 0.6, delay: 0.2 }}
       >
-        Why pay more for less?
+        Proč platit víc za míň?
       </motion.p>
 
       <div className="flex gap-8 items-start max-w-[900px] w-full">
@@ -74,7 +75,7 @@ export default function GPTWrapperComparison({ isActive }: BRollSlideProps) {
           transition={{ delay: 0.4, duration: 0.6 }}
         >
           <div className="text-white/40 text-xs font-bold tracking-wider mb-4 uppercase">
-            GPT Wrappers
+            GPT Wrappery
           </div>
           {wrappers.map((w, i) => (
             <motion.div
@@ -90,9 +91,9 @@ export default function GPTWrapperComparison({ isActive }: BRollSlideProps) {
                   {w.price}
                 </span>
               </div>
-              <div className="text-white/40 text-xs">{w.what}</div>
-              <div className="text-white/20 text-[10px] mt-1">
-                Raised: {w.raised}
+              <div className="text-white/60 text-xs">{w.what}</div>
+              <div className="text-white/40 text-[10px] mt-1">
+                Získali: {w.raised}
               </div>
             </motion.div>
           ))}
@@ -116,7 +117,7 @@ export default function GPTWrapperComparison({ isActive }: BRollSlideProps) {
           transition={{ delay: 0.8, duration: 0.6 }}
         >
           <div className="text-white/40 text-xs font-bold tracking-wider mb-4 uppercase">
-            The Original
+            Originál
           </div>
           <div className="bg-gradient-to-br from-emerald-500/10 to-emerald-500/5 border border-emerald-500/30 rounded-lg p-6">
             <div className="flex items-center justify-between mb-4">
@@ -150,10 +151,15 @@ export default function GPTWrapperComparison({ isActive }: BRollSlideProps) {
             animate={animate ? { opacity: 1 } : {}}
             transition={{ delay: 2.2, duration: 0.5 }}
           >
-            All of this for less than a single wrapper
+            Tohle všechno za míň než jeden wrapper
           </motion.div>
         </motion.div>
       </div>
+
+      <SlideDescription
+        animate={animate}
+        text={`Desítky startupů získaly miliony na \u201EGPT wrappery\u201C \u2014 produkty, které jen obalují API OpenAI vlastním rozhraním. ChatGPT za 20 $ dělá totéž a víc. Mnoho z těchto firem čeká bolestivý konec \u2014 typický znak bubliny.`}
+      />
     </div>
   );
 }

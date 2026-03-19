@@ -1,15 +1,16 @@
 import { motion } from "framer-motion";
 import { BRollSlideProps } from "../types";
 import { useSlideAnimation } from "../hooks/useSlideAnimation";
+import SlideDescription from "./SlideDescription";
 
 const visibleItems = ["ChatGPT", "Midjourney", "GitHub Copilot"];
 
 const hiddenLayers = [
-  { depth: 1, items: ["Prompt Engineering", "API Integration", "Fine-tuning"] },
-  { depth: 2, items: ["Data Cleaning", "Model Evaluation", "RAG Pipelines"] },
-  { depth: 3, items: ["Infrastructure", "GPU Costs", "Monitoring"] },
-  { depth: 4, items: ["Bias Testing", "Red-teaming", "Compliance"] },
-  { depth: 5, items: ["RLHF Training", "Data Labeling", "Annotation Teams"] },
+  { depth: 1, items: ["Prompt Engineering", "Integrace API", "Fine-tuning"] },
+  { depth: 2, items: ["Čištění dat", "Evaluace modelů", "RAG pipeline"] },
+  { depth: 3, items: ["Infrastruktura", "Náklady na GPU", "Monitoring"] },
+  { depth: 4, items: ["Testování biasu", "Red-teaming", "Compliance"] },
+  { depth: 5, items: ["RLHF trénink", "Labelování dat", "Anotační týmy"] },
 ];
 
 export default function IcebergAnimation({ isActive }: BRollSlideProps) {
@@ -23,15 +24,15 @@ export default function IcebergAnimation({ isActive }: BRollSlideProps) {
         animate={animate ? { opacity: 1, y: 0 } : {}}
         transition={{ duration: 0.6 }}
       >
-        The AI Iceberg
+        AI Ledovec
       </motion.h2>
       <motion.p
-        className="text-white/50 text-sm mb-8"
+        className="text-white/70 text-sm mb-8"
         initial={{ opacity: 0 }}
         animate={animate ? { opacity: 1 } : {}}
         transition={{ duration: 0.6, delay: 0.2 }}
       >
-        What people see vs what it actually takes
+        Co lidé vidí vs co to skutečně obnáší
       </motion.p>
 
       <div className="relative w-full max-w-[700px]">
@@ -50,7 +51,7 @@ export default function IcebergAnimation({ isActive }: BRollSlideProps) {
           animate={animate ? { opacity: 1 } : {}}
           transition={{ delay: 0.8 }}
         >
-          WATERLINE
+          HLADINA
         </motion.div>
 
         {/* Visible tip */}
@@ -76,8 +77,8 @@ export default function IcebergAnimation({ isActive }: BRollSlideProps) {
           ))}
         </motion.div>
 
-        <div className="text-center text-white/20 text-xs mb-2 mt-8">
-          "Just use ChatGPT" ^
+        <div className="text-center text-white/40 text-xs mb-2 mt-8">
+          „Prostě použij ChatGPT" ^
         </div>
 
         {/* Hidden layers */}
@@ -116,6 +117,11 @@ export default function IcebergAnimation({ isActive }: BRollSlideProps) {
           style={{ transformOrigin: "top" }}
         />
       </div>
+
+      <SlideDescription
+        animate={animate}
+        text="Veřejnost vidí ChatGPT a myslí si, že AI je jednoduché. Pod povrchem je obrovská infrastruktura — čištění dat, trénink, monitoring, compliance. Podcenění této složitosti je důvod, proč tolik AI projektů selhává."
+      />
     </div>
   );
 }

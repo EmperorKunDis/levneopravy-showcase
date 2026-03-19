@@ -17,21 +17,21 @@ import TweetWall from "./components/TweetWall";
 import GPTWrapperComparison from "./components/GPTWrapperComparison";
 
 const slides: SlideConfig[] = [
-  { component: NasdaqBubbleChart, label: "1 — NASDAQ Bubble" },
-  { component: HousingCrisisChart, label: "2 — Housing Crisis" },
-  { component: NvidiaStockChart, label: "3 — Nvidia Stock" },
-  { component: AzureRevenueChart, label: "4 — Azure Revenue" },
-  { component: AirCanadaChatbot, label: "5 — Air Canada Chatbot" },
-  { component: DPDChatbot, label: "6 — DPD Chatbot" },
-  { component: GPT4ExamScores, label: "7 — GPT-4 Exam Scores" },
-  { component: HumaneRabbitReview, label: "8 — AI Hardware Flops" },
-  { component: PromptVsAIEngineer, label: "9 — Role Evolution" },
+  { component: NasdaqBubbleChart, label: "1 — NASDAQ bublina" },
+  { component: HousingCrisisChart, label: "2 — Krize bydlení" },
+  { component: NvidiaStockChart, label: "3 — Nvidia akcie" },
+  { component: AzureRevenueChart, label: "4 — Azure tržby" },
+  { component: AirCanadaChatbot, label: "5 — Air Canada chatbot" },
+  { component: DPDChatbot, label: "6 — DPD chatbot" },
+  { component: GPT4ExamScores, label: "7 — GPT-4 zkoušky" },
+  { component: HumaneRabbitReview, label: "8 — AI hardware propadáky" },
+  { component: PromptVsAIEngineer, label: "9 — Evoluce rolí" },
   { component: MataVAviancaCase, label: "10 — Mata v. Avianca" },
-  { component: DevinAIDebunk, label: "11 — Devin AI Debunk" },
-  { component: ChainsawAnimation, label: "12 — Chainsaw Metaphor" },
-  { component: IcebergAnimation, label: "13 — AI Iceberg" },
-  { component: TweetWall, label: "14 — Tweet Wall" },
-  { component: GPTWrapperComparison, label: "15 — GPT Wrappers" },
+  { component: DevinAIDebunk, label: "11 — Devin AI vyvrácení" },
+  { component: ChainsawAnimation, label: "12 — Metafora pily" },
+  { component: IcebergAnimation, label: "13 — AI ledovec" },
+  { component: TweetWall, label: "14 — Zeď tweetů" },
+  { component: GPTWrapperComparison, label: "15 — GPT wrappery" },
 ];
 
 export default function BRollApp() {

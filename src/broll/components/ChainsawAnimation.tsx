@@ -1,6 +1,7 @@
 import { motion } from "framer-motion";
 import { BRollSlideProps } from "../types";
 import { useSlideAnimation } from "../hooks/useSlideAnimation";
+import SlideDescription from "./SlideDescription";
 
 export default function ChainsawAnimation({ isActive }: BRollSlideProps) {
   const animate = useSlideAnimation(isActive, 300);
@@ -13,15 +14,15 @@ export default function ChainsawAnimation({ isActive }: BRollSlideProps) {
         animate={animate ? { opacity: 1, y: 0 } : {}}
         transition={{ duration: 0.6 }}
       >
-        The Chainsaw Metaphor
+        Metafora motorové pily
       </motion.h2>
       <motion.p
-        className="text-white/50 text-sm mb-16"
+        className="text-white/70 text-sm mb-16"
         initial={{ opacity: 0 }}
         animate={animate ? { opacity: 1 } : {}}
         transition={{ duration: 0.6, delay: 0.2 }}
       >
-        A tool is only as good as the person using it
+        Nástroj je jen tak dobrý jako člověk, který ho používá
       </motion.p>
 
       <div className="flex gap-16 items-start max-w-[900px]">
@@ -95,18 +96,18 @@ export default function ChainsawAnimation({ isActive }: BRollSlideProps) {
             animate={animate ? { opacity: 1 } : {}}
             transition={{ delay: 1.2, duration: 0.4 }}
           >
-            Wrong Way
+            Špatně
           </motion.div>
           <div className="space-y-2 text-center">
             {[
-              "Give AI your job completely",
-              "No verification of output",
-              "Replace thinking with prompting",
-              "Blind trust in AI results",
+              "Dát AI celou svou práci",
+              "Žádná kontrola výstupů",
+              "Nahradit myšlení promptováním",
+              "Slepá důvěra ve výsledky AI",
             ].map((text, i) => (
               <motion.div
                 key={text}
-                className="text-white/50 text-sm"
+                className="text-white/70 text-sm"
                 initial={{ opacity: 0 }}
                 animate={animate ? { opacity: 1 } : {}}
                 transition={{ delay: 1.4 + i * 0.15 }}
@@ -178,18 +179,18 @@ export default function ChainsawAnimation({ isActive }: BRollSlideProps) {
             animate={animate ? { opacity: 1 } : {}}
             transition={{ delay: 1.2, duration: 0.4 }}
           >
-            Right Way
+            Správně
           </motion.div>
           <div className="space-y-2 text-center">
             {[
-              "AI as a force multiplier",
-              "Always verify and review",
-              "Understand before you automate",
-              "Human judgment + AI speed",
+              "AI jako násobitel síly",
+              "Vždy ověřit a zkontrolovat",
+              "Pochopit, než zautomatizuješ",
+              "Lidský úsudek + rychlost AI",
             ].map((text, i) => (
               <motion.div
                 key={text}
-                className="text-white/50 text-sm"
+                className="text-white/70 text-sm"
                 initial={{ opacity: 0 }}
                 animate={animate ? { opacity: 1 } : {}}
                 transition={{ delay: 1.4 + i * 0.15 }}
@@ -200,6 +201,11 @@ export default function ChainsawAnimation({ isActive }: BRollSlideProps) {
           </div>
         </motion.div>
       </div>
+
+      <SlideDescription
+        animate={animate}
+        text="Motorová pila je fantastický nástroj — v rukou zkušeného dřevorubce. V rukou nováčka je nebezpečná. Stejně tak AI: zrychlí práci odborníka, ale nenahradí chybějící znalosti a úsudek. Nástroj ≠ dovednost."
+      />
     </div>
   );
 }

@@ -6,6 +6,7 @@ import {
   gpt4ExamSubtitle,
 } from "../data/examData";
 import { useSlideAnimation } from "../hooks/useSlideAnimation";
+import SlideDescription from "./SlideDescription";
 
 export default function GPT4ExamScores({ isActive }: BRollSlideProps) {
   const animate = useSlideAnimation(isActive, 300);
@@ -21,7 +22,7 @@ export default function GPT4ExamScores({ isActive }: BRollSlideProps) {
         {gpt4ExamTitle}
       </motion.h2>
       <motion.p
-        className="text-white/50 text-sm mb-10"
+        className="text-white/70 text-sm mb-10"
         initial={{ opacity: 0 }}
         animate={animate ? { opacity: 1 } : {}}
         transition={{ duration: 0.6, delay: 0.2 }}
@@ -59,12 +60,17 @@ export default function GPT4ExamScores({ isActive }: BRollSlideProps) {
                 animate={animate ? { opacity: 1 } : {}}
                 transition={{ delay: 1.2 + i * 0.1, duration: 0.3 }}
               >
-                {item.value}th percentile
+                {item.value}. percentil
               </motion.span>
             </div>
           </motion.div>
         ))}
       </div>
+
+      <SlideDescription
+        animate={animate}
+        text={`GPT-4 dosahuje impresivních výsledků ve standardizovaných testech \u2014 ale pozor na interpretaci. Testy měří specifické znalosti, ne porozumění. AI umí \u201Eprojít zkouškou\u201C a přitom nerozumět tomu, co říká. Benchmarky nejsou inteligence.`}
+      />
     </div>
   );
 }
