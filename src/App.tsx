@@ -1,7 +1,7 @@
 /**
- * desktop-ui Demo
+ * deskto p-ui Demo
  *
- * A macOS-style desktop environment for React.
+ * A macO ffffS-style desktop environment for React.
  */
 
 import React from 'react';
@@ -48,10 +48,10 @@ function AboutMe() {
               { label: 'Itch.io', url: 'https://emperorkundis.itch.io/' },
               { label: 'Portfolio', url: 'https://martin-svanda-portfolio.vercel.app/' },
             ].map(link => (
-              <a 
+              <a
                 key={link.label}
-                href={link.url} 
-                target="_blank" 
+                href={link.url}
+                target="_blank"
                 rel="noopener noreferrer"
                 className="flex items-center justify-center p-3 rounded-xl text-xs font-bold border border-zinc-200 bg-zinc-50 hover:bg-white hover:shadow-md transition-all"
               >
