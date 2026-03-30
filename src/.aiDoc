@@ -1,7 +1,8 @@
+---
 @META
 dir: my-desktop/src
-updated: 2026-03-19
-files: 4
+updated: 2026-03-29
+files: 5
 stack: React 18, TypeScript, Tailwind CSS, Framer Motion
 
 @EXPORTS
@@ -9,6 +10,7 @@ main.tsx: — entry point, hash routing: default=App, #broll=BRollApp (lazy load
 App.tsx: App (default) — demo desktop: 4 windows (praut.cz/about/github/terminal) + 4 icons
 index.css: — Tailwind base/components/utilities + full-viewport global reset
 index.ts: — library barrel: 60+ exports (components, hooks, contexts, types, validators, guards)
+vite-env.d.ts: — Vite client type reference
 
 @FUNCTIONS
 App() → JSX
@@ -29,5 +31,6 @@ internal: ./components, ./hooks, ./contexts, ./types, ./broll
 - Inline SVG icons (no icon library)
 
 @WARNINGS
-- App.tsx hardcodes personal data (Martin Svanda, Praut s.r.o., social links)
+- App.tsx hardcodes personal data (Martin Švanda, Praut s.r.o., social links)
 - External Unsplash images as backgrounds (network dependency)
+---

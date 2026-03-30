@@ -1,47 +1,59 @@
+---
 @META
 dir: my-desktop/src/broll
-updated: 2026-03-19
+updated: 2026-03-29
 files: 4
 stack: React 18, TypeScript, Framer Motion 12, Tailwind CSS
 
 @EXPORTS
-BRollApp.tsx: BRollApp (default) — slide deck: 42 slides for "10 Mytu o AI" video
+BRollApp.tsx: BRollApp (default) — slide deck: 151 slides for "10 Mýtů o AI" video
 BRollPresenter.tsx: BRollPresenter (default) — keyboard-driven slide engine (Space/Arrow nav)
 types.ts: BRollSlideProps | BRollSlide | SlideConfig | ChartPoint | BarDataItem | ChatMessage | TweetData — shared types
 index.ts: — barrel (BRollApp, BRollPresenter, types)
 
 @FUNCTIONS
 BRollApp() → JSX
-  purpose: Assembles 42 slides from 31 components into SlideConfig[]
+  purpose: Assembles 151 slides from 35+ components into SlideConfig[]
   side-effects: none
   called-by: main.tsx (lazy loaded via #broll hash)
-BRollPresenter({slides}) → JSX
+
+BRollPresenter({slides:SlideConfig[]}) → JSX
   purpose: Renders one slide at a time with framer-motion transitions
   side-effects: keyboard listener (Space/ArrowRight=next, ArrowLeft=prev)
   called-by: BRollApp
+
 createMythSlide(n:number) → BRollSlide
   purpose: Factory wrapping MythTitleCard with baked mythNumber prop
-  side-effects: none
+  called-by: BRollApp
+
+createScreenshotSlide(config:ScreenshotImageConfig) → BRollSlide
+  purpose: Factory wrapping ScreenshotImageSlide with config
+  called-by: BRollApp
+
+ss(id:string) → BRollSlide
+  purpose: Shorthand for createScreenshotSlide(screenshotConfigs[id])
   called-by: BRollApp
 
 @PROCESSES
 SlideNav: keydown → Space|ArrowRight=next | ArrowLeft=prev → AnimatePresence(mode=wait) → slide transition (80px+opacity, 400ms)
-SlideDeck: IntroMontage → [Myth1..10 × (TitleCard + 2-4 content slides)] → SplitScreenConclusion → OutroSlide
+SlideDeck: Intro(7) → [Myth1..10 × (TitleCard + content slides)] → SplitScreenConclusion → OutroSlide = 151 total
 
 @INTERFACES
-BRollSlideProps: { isActive: boolean, direction: 1|-1 }
-SlideConfig: { component: BRollSlide, label: string }
-ChartPoint: { x, y, label? }
-BarDataItem: { label, value, color? }
-ChatMessage: { role: "user"|"bot", text, delay? }
-TweetData: { author, handle, text, likes, sentiment: "positive"|"negative"|"neutral" }
+BRollSlideProps: { isActive:boolean, direction:1|-1 }
+SlideConfig: { component:BRollSlide, label:string }
+ChartPoint: { x:number, y:number, label?:string }
+BarDataItem: { label:string, value:number, color?:string }
+ChatMessage: { role:"user"|"bot", text:string, delay?:number }
+TweetData: { author:string, handle:string, text:string, likes:string, sentiment:"positive"|"negative"|"neutral" }
 
 @DEPENDENCIES
-internal: ./components/* (31 slide components), ./hooks/*, ./data/*
+internal: ./components/* (35+ slide components), ./hooks/*, ./data/*
 external: react, framer-motion
 
 @STANDARDS
 - Every slide receives BRollSlideProps { isActive, direction }
-- Direction-aware transitions (slide in from right forward, left backward)
+- Direction-aware transitions (slide from right forward, left backward)
 - Slide counter overlay (bottom-right), label overlay (top-left)
 - Lazy loaded from main.tsx to avoid impacting desktop mode bundle
+- Screenshot slides use factory pattern (ss() helper)
+---

@@ -1,48 +1,50 @@
+---
 @META
 dir: my-desktop/src/broll/components
-updated: 2026-03-19
-files: 31
+updated: 2026-03-29
+files: 35
 stack: React 18, TypeScript, Framer Motion, Tailwind CSS, inline SVG
 
 @EXPORTS
-SlideDescription.tsx: SlideDescription — bottom overlay text with fade+slide animation
-ScreenshotSlide.tsx: ScreenshotSlide — reusable screenshot frame (vignette, highlight, overlay)
-PipelineFlow.tsx: PipelineFlow | PipelineStep — reusable sequential pipeline visualization
-MythTitleCard.tsx: MythTitleCard — myth title card (red accent, glow, number+title)
-IntroMontage.tsx: IntroMontage — intro: 6 cycling headlines → "10 MYTU O AI" title
-OutroSlide.tsx: OutroSlide — Praut branding + contact links + subscribe CTA
-SplitScreenConclusion.tsx: SplitScreenConclusion — 3 persona cards (Skeptik/Nadsenec/Pragmatik)
-AirCanadaChatbot.tsx: AirCanadaChatbot — chat simulation (Air Canada false refund, 812 CAD)
-DPDChatbot.tsx: DPDChatbot — chat simulation (DPD chatbot insults customer)
-HumaneRabbitReview.tsx: HumaneRabbitReview — 2x2 review grid (Humane AI Pin + Rabbit R1)
-GPT4ExamScores.tsx: GPT4ExamScores — horizontal bar chart (10 exam percentiles)
-GPTWrapperComparison.tsx: GPTWrapperComparison — GPT wrappers vs ChatGPT Plus comparison
-MataVAviancaCase.tsx: MataVAviancaCase — 6 fake legal citations + $5000 penalty
-PromptVsAIEngineer.tsx: PromptVsAIEngineer — 4-phase timeline (2023-2026 role evolution)
-DevinAIDebunk.tsx: DevinAIDebunk — 5-row promise vs reality grid
-TweetWall.tsx: TweetWall — 2-column tweet wall (12 tweets, sentiment badges)
-NasdaqBubbleChart.tsx: NasdaqBubbleChart — SVG line/area chart (NASDAQ 1995-2002)
-HousingCrisisChart.tsx: HousingCrisisChart — SVG line/area chart (Case-Shiller 2004-2012)
-NvidiaStockChart.tsx: NvidiaStockChart — SVG dual-color chart (NVIDIA rise+crash)
-AzureRevenueChart.tsx: AzureRevenueChart — SVG bar chart (Azure quarterly revenue)
-NasdaqScreenshotSlide.tsx: NasdaqScreenshotSlide — screenshot wrapper + simplified NASDAQ SVG
-OpenAITermsSlide.tsx: OpenAITermsSlide — screenshot wrapper + highlighted Terms of Service
-ChainsawAnimation.tsx: ChainsawAnimation — split-screen: bad vs good AI use (chainsaw metaphor)
-IcebergAnimation.tsx: IcebergAnimation — visible AI (3) vs hidden effort (5 layers)
-F1MotorTrabant.tsx: F1MotorTrabant — SVG Trabant + F1 engine = explosion (overkill metaphor)
-AutopilotAnimation.tsx: AutopilotAnimation — SVG road scene: car + deer + human intervention
-VaultVsPostcard.tsx: VaultVsPostcard — split: Free ChatGPT (postcard) vs API (vault)
-WellVsPlumbing.tsx: WellVsPlumbing — split: manual Ctrl+C (well) vs automation (plumbing)
-Printer3DContracts.tsx: Printer3DContracts — SVG 3D printer printing contracts (absurd AI use)
-PromptComparison.tsx: PromptComparison — side-by-side bad/good prompt with typewriter effect
-InvoiceExtraction.tsx: InvoiceExtraction — PDF→AI→table pipeline with animated counters
-EmailAutomationWorkflow.tsx: EmailAutomationWorkflow — 5-step email pipeline + metrics
-AIReviewProcess.tsx: AIReviewProcess — 3-step human-in-the-loop workflow
-CRMFromRecording.tsx: CRMFromRecording — mic→AI→CRM auto-fill with waveform animation
-QuickMontage.tsx: QuickMontage — carousel of 5 AI failure cases (800ms rotation)
+SlideDescription: — bottom overlay text with fade+slide animation (reusable)
+ScreenshotSlide: — reusable screenshot frame (vignette, highlight, overlay)
+ScreenshotImageSlide: — wraps ScreenshotSlide with image animation
+PipelineFlow: — sequential pipeline visualization (reusable)
+MythTitleCard: — myth title card (red accent, glow, number+title)
+IntroMontage: — intro: 6 cycling headlines → "10 MÝTŮ O AI" title
+OutroSlide: — Praut branding + contact links + subscribe CTA
+SplitScreenConclusion: — 3 persona cards (Skeptik/Nadšenec/Pragmatik)
+AirCanadaChatbot: — chat simulation (Air Canada false refund, 812 CAD verdict)
+DPDChatbot: — chat simulation (DPD chatbot insults customer)
+HumaneRabbitReview: — 2×2 review grid (Humane AI Pin + Rabbit R1)
+GPT4ExamScores: — horizontal bar chart (10 exam percentiles)
+GPTWrapperComparison: — GPT wrappers vs ChatGPT Plus comparison
+MataVAviancaCase: — 6 fake legal citations + $5000 penalty
+PromptVsAIEngineer: — 4-phase timeline (2023-2026 role evolution)
+DevinAIDebunk: — 5-row promise vs reality grid
+TweetWall: — 2-column tweet wall (12 tweets, sentiment badges)
+NasdaqBubbleChart: — SVG line/area chart (NASDAQ 1995-2002)
+HousingCrisisChart: — SVG line/area chart (Case-Shiller 2004-2012)
+NvidiaStockChart: — SVG dual-color chart (NVIDIA rise+crash)
+AzureRevenueChart: — SVG bar chart (Azure quarterly revenue)
+NasdaqScreenshotSlide: — screenshot wrapper + simplified NASDAQ SVG
+OpenAITermsSlide: — screenshot wrapper + highlighted ToS
+ChainsawAnimation: — split-screen: bad vs good AI use (chainsaw metaphor)
+IcebergAnimation: — visible AI (3) vs hidden effort (5 layers)
+F1MotorTrabant: — SVG Trabant + F1 engine = explosion (overkill metaphor)
+AutopilotAnimation: — SVG road scene: car + deer + human intervention
+VaultVsPostcard: — split: Free ChatGPT (postcard) vs API (vault)
+WellVsPlumbing: — split: manual Ctrl+C (well) vs automation (plumbing)
+Printer3DContracts: — SVG 3D printer printing contracts (absurd AI use)
+PromptComparison: — side-by-side bad/good prompt with typewriter effect
+InvoiceExtraction: — PDF→AI→table pipeline with animated counters
+EmailAutomationWorkflow: — 5-step email pipeline + metrics
+AIReviewProcess: — 3-step human-in-the-loop workflow
+CRMFromRecording: — mic→AI→CRM auto-fill with waveform animation
+QuickMontage: — carousel of 5 AI failure cases (800ms rotation)
 
 @FUNCTIONS
-All components: (props:BRollSlideProps) → JSX — default export
+All 35 components: (props:BRollSlideProps) → JSX — default export
   purpose: Animated visual slide for video B-roll
   side-effects: none (animations via framer-motion)
 
@@ -52,14 +54,15 @@ external: react, framer-motion
 
 @STANDARDS
 - Every slide: default export function, BRollSlideProps
-- useSlideAnimation(isActive, 200|300) gates all animations
+- useSlideAnimation(isActive, delay) gates all animations
 - SlideDescription at bottom of most slides
 - Dark theme: black bg, white text, colored accents, glassmorphism
-- Inline SVG for all illustrations (no external images)
+- Inline SVG for all illustrations (no external images except screenshots)
 - framer-motion for all animations (spring, tween, keyframes)
 - Self-contained data for simple slides, ../data/* for complex
-- No server-side rendering, no data fetching, all static
+- No SSR, no data fetching, all static
 
 @WARNINGS
 - PromptComparison.tsx contains local useTypewriter hook (could extract to hooks/)
 - No lazy loading between slides (all imported eagerly in BRollApp)
+---

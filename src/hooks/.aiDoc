@@ -1,11 +1,12 @@
+---
 @META
 dir: my-desktop/src/hooks
-updated: 2026-03-19
+updated: 2026-03-29
 files: 2
 stack: React hooks, TypeScript
 
 @EXPORTS
-useWindowManager.ts: useWindowManager — core window state management
+useWindowManager.ts: useWindowManager — core window state management hook
 index.ts: — barrel
 
 @FUNCTIONS
@@ -15,12 +16,13 @@ useWindowManager(windowConfigs:WindowConfig[]) → UseWindowManagerReturn
   called-by: components/Desktop.tsx
 
 @INTERFACES
-UseWindowManagerReturn: { windows: Map<string,WindowInstance>, openWindow, closeWindow, minimizeWindow, restoreWindow, focusWindow, deactivateAll }
+UseWindowManagerReturn: { windows:Map<string,WindowInstance>, openWindow, closeWindow, minimizeWindow, restoreWindow, focusWindow, deactivateAll }
 
 @STANDARDS
 - State: useState<Map<string,WindowState>> initialized all closed
 - Z-index: useRef counter (monotonically increasing)
-- Functional state updates (avoid stale closures)
-- State machine: closed→open, open→minimized, minimized→open
-- One active window at a time
+- Functional state updates (avoids stale closures)
+- State machine: closed→open, open→minimized, minimized→open, open→closed
+- One active window at a time (deactivateAll on focus/open)
 - useMemo builds WindowInstance map from configs+states+actions
+---

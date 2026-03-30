@@ -1,6 +1,7 @@
+---
 @META
 dir: my-desktop/src/contexts
-updated: 2026-03-19
+updated: 2026-03-29
 files: 3
 stack: React Context API, TypeScript
 
@@ -13,22 +14,34 @@ index.ts: — barrel (types: ThemeMode, ThemeColors, Theme, ThemeContextValue, T
 useDesktopContext() → DesktopContextValue
   purpose: Access desktop state (safe fallback, no throw)
   side-effects: console.warn outside provider
+  called-by: components, hooks
+
 useWindow(windowId:string) → WindowInstance | undefined
   purpose: Get single window instance by ID
   side-effects: none
-ThemeProvider({children, defaultTheme}) → JSX
-  purpose: Theme state + CSS variable injection (10 vars on documentElement)
-  side-effects: DOM — sets --desktop-* CSS vars + data-desktop-theme attr
+  called-by: external consumers
+
+ThemeProvider({children, defaultTheme?}) → JSX
+  purpose: Theme state + CSS variable injection (10 --desktop-* vars)
+  side-effects: DOM — sets CSS vars + data-desktop-theme attr on documentElement
+  called-by: Desktop component
+
 useTheme() → ThemeContextValue
   purpose: Access theme (throws outside provider)
   side-effects: none
+
 useThemeOptional() → ThemeContextValue | null
   purpose: Access theme (null outside provider)
   side-effects: none
 
 @VARS_CONSTANTS
-darkTheme: ThemeColors — dark palette (rgba(0,0,0,0.7) window bg, zinc-800 titlebar)
-lightTheme: ThemeColors — light palette (rgba(255,255,255,0.9) window bg, zinc-100 titlebar)
+darkTheme: ThemeColors — dark palette (rgba(0,0,0,0.7) windowBg, zinc-800 titlebar)
+lightTheme: ThemeColors — light palette (rgba(255,255,255,0.9) windowBg, zinc-100 titlebar)
+
+@INTERFACES
+ThemeMode: 'light' | 'dark'
+ThemeColors: { windowBg, windowBgBlurred, titleBarBg, titleBarBgInactive, border, textPrimary, textSecondary, urlBarBg, hoverBg, overlayBg }
+ThemeContextValue: { mode, colors, toggleTheme, setTheme, isDark }
 
 @STANDARDS
 - 'use client' on all files
@@ -36,3 +49,4 @@ lightTheme: ThemeColors — light palette (rgba(255,255,255,0.9) window bg, zinc
 - useTheme: strict (throws) | useThemeOptional: graceful (null)
 - CSS vars prefixed --desktop-*
 - No localStorage persistence for theme
+---

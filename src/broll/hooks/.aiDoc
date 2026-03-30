@@ -1,6 +1,7 @@
+---
 @META
 dir: my-desktop/src/broll/hooks
-updated: 2026-03-19
+updated: 2026-03-29
 files: 4
 stack: React hooks, TypeScript
 
@@ -16,7 +17,7 @@ useSlideAnimation(isActive:boolean, delay?:number=0) → boolean
   side-effects: setTimeout
   called-by: all slide components
 
-useTypingEffect(messages:ChatMessage[], isActive:boolean, baseDelay?:number=800) → {visibleMessages, isTyping, isDone}
+useTypingEffect(messages:ChatMessage[], isActive:boolean, baseDelay?:number=800) → {visibleMessages:ChatMessage[], isTyping:boolean, isDone:boolean}
   purpose: Simulates sequential chat message typing
   side-effects: setTimeout chain
   called-by: AirCanadaChatbot, DPDChatbot
@@ -29,9 +30,10 @@ useCountUp(target:number, isActive:boolean, duration?:number=2000, delay?:number
 useSequentialReveal(totalSteps:number, isActive:boolean, interval?:number=800, initialDelay?:number=500) → number
   purpose: Reveals N steps one-by-one at interval
   side-effects: setTimeout chain
-  called-by: PipelineFlow
+  called-by: PipelineFlow, EmailAutomationWorkflow
 
 @STANDARDS
 - All hooks reset state when isActive becomes false
 - All use cleanup functions (clearTimeout/cancelAnimationFrame)
 - Pure animation primitives — no DOM side effects
+---

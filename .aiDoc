@@ -1,8 +1,9 @@
+---
 @META
 dir: my-desktop
-updated: 2026-03-19
+updated: 2026-03-29
 files: 10
-stack: React 18, TypeScript 5.5, Vite 5, Tailwind CSS 3.4, Framer Motion 12, PostCSS
+stack: React 18.3, TypeScript 5.5, Vite 5.4, Tailwind CSS 3.4, Framer Motion 12.38, PostCSS
 
 @EXPORTS
 package.json: desktop-ui v0.1.0 — ESM, MIT, React+Vite desktop simulator
@@ -24,6 +25,7 @@ devDeps: @vitejs/plugin-react, autoprefixer, postcss, tailwindcss@^3.4, typescri
 @STANDARDS
 - ESM ("type": "module")
 - Path alias: @ → /src (vite.config + tsconfig)
-- 'use client' on all stateful components (Next.js compat)
 - Barrel exports via index.ts per directory
-- Two modes: Desktop simulator (default) + B-Roll presenter (#broll)
+- Two modes: Desktop simulator (default) + B-Roll presenter (#broll, 151 slides)
+- All stateful components use 'use client' directive
+---

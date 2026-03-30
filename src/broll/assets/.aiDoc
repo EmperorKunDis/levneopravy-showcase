@@ -1,0 +1,20 @@
+---
+@META
+dir: my-desktop/src/broll/assets
+updated: 2026-03-29
+files: 1
+stack: Markdown (asset prompts)
+
+@EXPORTS
+CHAINSAW_PROMPTS.md: — AI image generation prompts for ChainsawAnimation component
+
+@PROCESSES
+AssetGen: prompts → AI image generator → PNG assets → ChainsawAnimation component
+Scenes: Shed(unused chainsaw) → Forest work(active use) → Result(cleared forest) — 3-scene narrative
+
+@STANDARDS
+- Style: semi-realistic editorial illustration, dark atmospheric, cinematic
+- Format: PNG with alpha (transparent bg) where noted
+- Resolution: 4K, 16:9
+- Czech description headers, English prompts
+---

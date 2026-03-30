@@ -1,7 +1,8 @@
+---
 @META
 dir: my-desktop/src/broll/data
-updated: 2026-03-19
-files: 8
+updated: 2026-03-29
+files: 10
 stack: TypeScript (pure data)
 
 @EXPORTS
@@ -13,19 +14,24 @@ crmData.ts: CRMField | crmFields — 7 CRM form fields with staggered delays
 invoiceData.ts: InvoiceRow | invoiceRows — 6 sample extracted invoices (Alza, Google Cloud, O2...)
 mythData.ts: MythInfo | myths — 10 myth titles (number, title, shortTitle)
 promptData.ts: PromptExample | badPrompt | goodPrompt — bad vs good prompt comparison
+screenshotSlideConfigs.ts: screenshotConfigs:Record<string,ScreenshotImageConfig> — 23 screenshot slide configs (S1-S23)
+screenshotImages.ts: screenshots — 23 PNG imports re-exported as object
 
 @INTERFACES
-ChartPoint: { x, y, label? }
-BarDataItem: { label, value, color? }
-ChatMessage: { role: "user"|"bot", text, delay? }
-TweetData: { author, handle, text, likes, sentiment }
-CRMField: { label, value, delay }
-InvoiceRow: { id, vendor, amount, date, category, confidence }
-MythInfo: { number, title, shortTitle }
-PromptExample: { prompt, response }
+ChartPoint: { x:number, y:number, label?:string }
+BarDataItem: { label:string, value:number, color?:string }
+ChatMessage: { role:"user"|"bot", text:string, delay?:number }
+TweetData: { author:string, handle:string, text:string, likes:string, sentiment:string }
+CRMField: { label:string, value:string, delay:number }
+InvoiceRow: { id:string, vendor:string, amount:string, date:string, category:string, confidence:number }
+MythInfo: { number:number, title:string, shortTitle:string }
+PromptExample: { prompt:string, response:string }
+ScreenshotImageConfig: { id:string, image:string, title:string, description:string, overlayText?:string, overlayColor?:string }
 
 @STANDARDS
-- Pure static data, no side effects, no imports
+- Pure static data, no side effects, no runtime imports
 - Czech language in all text content
 - Interfaces co-located with data (also re-exported from ../types where shared)
 - Data matches real-world references (NASDAQ crash, NVIDIA stock, GPT-4 scores)
+- Screenshots imported as Vite static assets from ../../images/
+---

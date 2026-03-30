@@ -1,8 +1,9 @@
+---
 @META
 dir: my-desktop/src/components
-updated: 2026-03-19
+updated: 2026-03-29
 files: 4
-stack: React 18, TypeScript, Tailwind CSS
+stack: React 18, TypeScript, Tailwind CSS, Framer Motion
 
 @EXPORTS
 Desktop.tsx: Desktop | DesktopProps — main orchestration (theme + window mgr + icons + bg)
@@ -11,29 +12,37 @@ DesktopIcon.tsx: DesktopIcon (forwardRef) | DesktopIconRef | DesktopIconProps �
 index.ts: — barrel
 
 @FUNCTIONS
-Desktop({config, defaultTheme}) → JSX
+Desktop({config, defaultTheme?, children?, className?}) → JSX
   purpose: Full desktop env with window manager, theme, bg layers
-  side-effects: resize listener, config validation, auto-open timer
-Window({config, state, actions, ...}) → JSX
-  purpose: macOS-style window with 8-dir resize, snap zones, animations
+  side-effects: resize listener, config validation on mount, auto-open timer
+  called-by: App.tsx (demo), external consumers
+
+Window({config, state, actions, iconPosition?, getIconPosition?, isMobile?, initialX?, initialY?, width?, height?}) → JSX
+  purpose: macOS-style window with 8-dir resize, snap zones, open/close animations
   side-effects: document mousemove/mouseup during drag/resize
-DesktopIcon({icon, label, onClick}) → JSX
-  purpose: Clickable/draggable icon with ref for position (useImperativeHandle)
+  called-by: Desktop.tsx
+
+DesktopIcon({config, onClick, className?}) → JSX
+  purpose: Clickable/draggable icon with ref for position tracking
   side-effects: document mousemove/mouseup during drag
+  called-by: Desktop.tsx
 
 @VARS_CONSTANTS
 DEFAULT_APP_DIMENSIONS: {width:'650px', height:'500px', minWidth:400, minHeight:300}
 DEFAULT_BROWSER_DIMENSIONS: {width:'1000px', height:'700px', minWidth:500, minHeight:400}
-CASCADE_OFFSET: 30 — px per cascade step
+CASCADE_OFFSET: 30 — px offset per cascaded window
 
 @STANDARDS
 - macOS stoplight buttons (red/yellow/green)
 - Snap zones: top=maximize, left/right=50% split
 - Animations: open 300ms, minimize 300ms, maximize 200ms
 - Mobile (<768px): forced maximized, no resize
-- 5px drag threshold (click vs drag distinction)
+- 5px drag threshold distinguishes click from drag
 - Theme-aware via useThemeOptional (darkTheme fallback)
+- AppContent renders React component, BrowserContent renders iframe
 
 @WARNINGS
-- Window.tsx 1082 lines — consider splitting
-- No touch/mobile drag support (mouse events only)
+- Window.tsx 1082 lines — candidate for splitting
+- Mouse-only drag (no touch/mobile drag support)
+- Iframe loading has spinner + error fallback UI
+---

@@ -1,34 +1,40 @@
+---
 @META
 dir: my-desktop/src/types
-updated: 2026-03-19
+updated: 2026-03-29
 files: 1
 stack: TypeScript
 
 @EXPORTS
-index.ts: WindowType | WindowConfig | AppWindowConfig | BrowserWindowConfig | DesktopIconConfig | BackgroundConfig | ColorBackground | ImageBackground | GradientBackground | IconLayoutConfig | DesktopConfig | WindowState | ClosedWindowState | OpenWindowState | MinimizedWindowState | WindowActions | WindowInstance | WindowManagerCore | DesktopContextValue | UseWindowManagerReturn | DesktopProps | WindowDimensions | FixedDimensions | ResponsiveDimensions | BreakpointDimensions | ValidationResult — 826 lines, complete type system
+index.ts: WindowType | WindowConfig | AppWindowConfig | BrowserWindowConfig | DesktopIconConfig | BackgroundConfig | ColorBackground | ImageBackground | GradientBackground | IconLayoutConfig | DesktopConfig | WindowState | ClosedWindowState | OpenWindowState | MinimizedWindowState | WindowActions | WindowInstance | WindowManagerCore | DesktopContextValue | UseWindowManagerReturn | DesktopProps | WindowDimensions | FixedDimensions | ResponsiveDimensions | BreakpointDimensions | ValidationResult — 844 lines
 
 @FUNCTIONS
-isResponsiveDimensions(dims) → boolean — type guard
-isFixedDimensions(dims) → boolean — type guard
-isAppWindow(config) → boolean — type guard
-isBrowserWindow(config) → boolean — type guard
-isWindowClosed(state) → boolean — type guard
-isWindowOpen(state) → boolean — type guard
-isWindowMinimized(state) → boolean — type guard
-createClosedState() → ClosedWindowState — factory
-createOpenState(isActive, isMaximized, zIndex) → OpenWindowState — factory
-createMinimizedState(zIndex) → MinimizedWindowState — factory
-validateDesktopConfig(config) → ValidationResult — validates config
-assertValidConfig(config) → void — throws on invalid
+isResponsiveDimensions(dims:WindowDimensions) → dims is ResponsiveDimensions
+isFixedDimensions(dims:WindowDimensions) → dims is FixedDimensions
+isAppWindow(config:WindowConfig) → config is AppWindowConfig
+isBrowserWindow(config:WindowConfig) → config is BrowserWindowConfig
+isWindowClosed(state:WindowState) → state is ClosedWindowState
+isWindowOpen(state:WindowState) → state is OpenWindowState
+isWindowMinimized(state:WindowState) → state is MinimizedWindowState
+createClosedState() → ClosedWindowState
+createOpenState(isActive:boolean, isMaximized:boolean, zIndex:number) → OpenWindowState
+createMinimizedState(zIndex:number) → MinimizedWindowState
+validateDesktopConfig(config:DesktopConfig) → ValidationResult
+assertValidConfig(config:DesktopConfig) → void (throws)
 
 @INTERFACES
-WindowState: ClosedWindowState | OpenWindowState | MinimizedWindowState — discriminated union
-WindowConfig: AppWindowConfig | BrowserWindowConfig — discriminated union
-BackgroundConfig: ColorBackground | ImageBackground | GradientBackground — discriminated union
-DesktopConfig: { windows, icons, background?, darkBackground?, lightBackground?, iconLayout?, autoOpenWindow? }
+WindowState: ClosedWindowState{status:'closed'} | OpenWindowState{status:'open',isActive,isMaximized,zIndex} | MinimizedWindowState{status:'minimized',zIndex}
+WindowConfig: AppWindowConfig{type:'app',component} | BrowserWindowConfig{type:'browser',url}
+BackgroundConfig: ColorBackground{type:'color'} | ImageBackground{type:'image'} | GradientBackground{type:'gradient'}
+WindowDimensions: FixedDimensions{responsive:false,width,height} | ResponsiveDimensions{responsive:true,mobile?,tablet?,desktop?}
+DesktopConfig: { windows:WindowConfig[], icons:DesktopIconConfig[], background?, darkBackground?, lightBackground?, iconLayout?, autoOpenWindow?, onReady? }
+WindowActions: { open, close, minimize, restore, focus }
+WindowInstance: { config:WindowConfig, state:WindowState, actions:WindowActions }
+WindowManagerCore: { windows:Map, openWindow, closeWindow, minimizeWindow, restoreWindow, focusWindow, deactivateAll }
 
 @STANDARDS
 - Discriminated unions: illegal states unrepresentable
 - State machine: closed → open ↔ minimized → closed
 - Validation with detailed error/warning messages
 - Type guards + factories exported alongside types
+---
