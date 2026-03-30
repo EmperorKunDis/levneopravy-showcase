@@ -7,6 +7,7 @@ import LOSlide3Bids from "./components/LOSlide3Bids";
 import LOSlide4Connect from "./components/LOSlide4Connect";
 import LOSlide5Tracking from "./components/LOSlide5Tracking";
 import LOSlide6Complete from "./components/LOSlide6Complete";
+import LOSlide7Dashboard from "./components/LOSlide7Dashboard";
 
 const slides: SlideConfig[] = [
   { component: LOSlide1Upload, label: "01 — Nahrání účtenky" },
@@ -14,7 +15,8 @@ const slides: SlideConfig[] = [
   { component: LOSlide3Bids, label: "03 — Nabídka řemeslníka" },
   { component: LOSlide4Connect, label: "04 — Potvrzení a termín" },
   { component: LOSlide5Tracking, label: "05 — Aktualizace a upgrade" },
-  { component: LOSlide6Complete, label: "06 — Dashboard majitele" },
+  { component: LOSlide6Complete, label: "06 — Dokončení a hodnocení" },
+  { component: LOSlide7Dashboard, label: "07 — Dashboard majitele" },
 ];
 
 export default function LevneOpravyApp() {

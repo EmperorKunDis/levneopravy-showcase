@@ -10,83 +10,11 @@ const F = {
   b: "'Open Sans', sans-serif" as const,
 };
 
-const JOBS = [
-  {
-    dot: "#22c55e",
-    worker: "Tom\u00e1\u0161 H.",
-    customer: "Z\u00e1kazn\u00edk Praha 9",
-    price: "3 150 K\u010d",
-    badge: "Dokon\u010deno",
-    badgeColor: "#22c55e",
-  },
-  {
-    dot: "#f59e0b",
-    worker: "Pavel K.",
-    customer: "Z\u00e1kazn\u00edk Brno",
-    price: "4 200 K\u010d",
-    badge: "Prob\u00edh\u00e1",
-    badgeColor: "#f59e0b",
-  },
-  {
-    dot: "#DF0001",
-    worker: "Marek V.",
-    customer: "Z\u00e1kazn\u00edk Olomouc",
-    price: "2 800 K\u010d",
-    badge: "Nov\u00e1",
-    badgeColor: "#DF0001",
-  },
-];
-
-function ClipboardIcon() {
+function CheckIcon({ size = 14 }: { size?: number }) {
   return (
-    <svg width="14" height="14" viewBox="0 0 24 24" fill="none">
-      <rect
-        x="5"
-        y="3"
-        width="14"
-        height="18"
-        rx="2"
-        stroke="#525252"
-        strokeWidth="1.5"
-      />
-      <path d="M9 3h6v2H9V3z" fill="#525252" />
-      <line x1="9" y1="10" x2="15" y2="10" stroke="#525252" strokeWidth="1.5" />
-      <line x1="9" y1="14" x2="13" y2="14" stroke="#525252" strokeWidth="1.5" />
-    </svg>
-  );
-}
-
-function PersonIcon() {
-  return (
-    <svg width="14" height="14" viewBox="0 0 24 24" fill="none">
-      <circle cx="12" cy="8" r="4" stroke="#525252" strokeWidth="1.5" />
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="none">
       <path
-        d="M4 20c0-3.3 3.6-6 8-6s8 2.7 8 6"
-        stroke="#525252"
-        strokeWidth="1.5"
-      />
-    </svg>
-  );
-}
-
-function StarIcon() {
-  return (
-    <svg width="14" height="14" viewBox="0 0 24 24" fill="none">
-      <path
-        d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"
-        fill="#f59e0b"
-        stroke="#f59e0b"
-        strokeWidth="1"
-      />
-    </svg>
-  );
-}
-
-function ArrowUpIcon() {
-  return (
-    <svg width="12" height="12" viewBox="0 0 24 24" fill="none">
-      <path
-        d="M12 19V5m0 0l-6 6m6-6l6 6"
+        d="M5 13l4 4L19 7"
         stroke="#22c55e"
         strokeWidth="2.5"
         strokeLinecap="round"
@@ -96,13 +24,101 @@ function ArrowUpIcon() {
   );
 }
 
+function CameraIcon({ done }: { done: boolean }) {
+  return (
+    <div
+      className="relative flex items-center justify-center rounded-lg"
+      style={{
+        width: 48,
+        height: 48,
+        backgroundColor: done
+          ? "rgba(34,197,94,0.08)"
+          : "rgba(255,255,255,0.04)",
+        border: `1px solid ${done ? "rgba(34,197,94,0.25)" : "rgba(255,255,255,0.08)"}`,
+      }}
+    >
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+        <rect
+          x="2"
+          y="6"
+          width="20"
+          height="14"
+          rx="2"
+          stroke={done ? "#22c55e" : "#525252"}
+          strokeWidth="1.5"
+        />
+        <circle
+          cx="12"
+          cy="13"
+          r="3"
+          stroke={done ? "#22c55e" : "#525252"}
+          strokeWidth="1.5"
+        />
+        <path
+          d="M8 6l1-3h6l1 3"
+          stroke={done ? "#22c55e" : "#525252"}
+          strokeWidth="1.5"
+        />
+      </svg>
+      {done && (
+        <div className="absolute -top-1 -right-1">
+          <CheckIcon size={12} />
+        </div>
+      )}
+    </div>
+  );
+}
+
+function DocIcon() {
+  return (
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+      <rect
+        x="4"
+        y="2"
+        width="16"
+        height="20"
+        rx="2"
+        stroke="#525252"
+        strokeWidth="1.5"
+      />
+      <line x1="8" y1="8" x2="16" y2="8" stroke="#525252" strokeWidth="1" />
+      <line x1="8" y1="11" x2="16" y2="11" stroke="#525252" strokeWidth="1" />
+      <line x1="8" y1="14" x2="13" y2="14" stroke="#525252" strokeWidth="1" />
+    </svg>
+  );
+}
+
+function StarFill({ filled }: { filled: boolean }) {
+  return (
+    <svg width="18" height="18" viewBox="0 0 24 24">
+      <path
+        d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"
+        fill={filled ? "#DF0001" : "none"}
+        stroke={filled ? "#DF0001" : "#525252"}
+        strokeWidth="1.5"
+      />
+    </svg>
+  );
+}
+
+function HeartIcon({ filled }: { filled: boolean }) {
+  return (
+    <svg width="16" height="16" viewBox="0 0 24 24">
+      <path
+        d="M12 21C12 21 3 13.5 3 8.5 3 5.42 5.42 3 8.5 3c1.74 0 3.41.81 4.5 2.09A6.04 6.04 0 0117.5 3C20.58 3 23 5.42 23 8.5 23 13.5 12 21 12 21z"
+        fill={filled ? "#DF0001" : "none"}
+        stroke={filled ? "#DF0001" : "#525252"}
+        strokeWidth="1.5"
+      />
+    </svg>
+  );
+}
+
 export default function LOSlide6Complete({ isActive }: BRollSlideProps) {
   const animate = useSlideAnimation(isActive, 0);
-  const revenue = useCountUp(47850, animate, 2000, 1000);
-  const visibleJobs = useSequentialReveal(3, animate, 400, 2000);
-
-  const formatCurrency = (val: number) =>
-    val.toLocaleString("cs-CZ") + " K\u010d";
+  const visiblePhotos = useSequentialReveal(4, animate, 400, 800);
+  const ratingStars = useSequentialReveal(5, animate, 200, 3200);
+  const ratingNum = useCountUp(50, animate, 800, 3200);
 
   return (
     <div className="w-full h-full flex flex-col items-center justify-center px-12">
@@ -117,12 +133,10 @@ export default function LOSlide6Complete({ isActive }: BRollSlideProps) {
           className="text-white text-3xl mb-2"
           style={{ fontFamily: F.h, fontWeight: 800 }}
         >
-          Dashboard majitele
+          Dokončení a hodnocení
         </h2>
         <p className="text-white/60 text-sm" style={{ fontFamily: F.b }}>
-          {
-            "V\u0161echny zak\u00e1zky, \u0159emesln\u00edci a p\u0159\u00edjmy na jednom m\u00edst\u011b"
-          }
+          Fotodokumentace, faktura, hodnocení — vše na jednom místě
         </p>
       </motion.div>
 
@@ -140,136 +154,163 @@ export default function LOSlide6Complete({ isActive }: BRollSlideProps) {
 
         {/* Dark header bar */}
         <div className="bg-[#1C1C24] px-4 pt-2 pb-2">
-          <span
-            className="text-white text-[11px] tracking-wide"
-            style={{ fontFamily: F.h, fontWeight: 800 }}
-          >
-            {"levn\u00e9 OPRAVY "}
-            <span className="text-white/50 font-normal">{"\u2014 Admin"}</span>
-          </span>
+          <div className="flex items-center gap-2">
+            <span
+              className="text-white text-[11px] tracking-wide"
+              style={{ fontFamily: F.h, fontWeight: 800 }}
+            >
+              Zakázka dokončena
+            </span>
+            <CheckIcon size={14} />
+          </div>
           <div className="h-[2px] bg-[#DF0001] rounded-full mt-1.5 w-full" />
         </div>
 
-        {/* Revenue summary */}
-        <div className="px-4 py-3 bg-white/[0.03]">
-          <motion.span
-            className="text-white text-[28px] block leading-tight"
-            style={{ fontFamily: F.h, fontWeight: 800 }}
-            initial={{ opacity: 0 }}
-            animate={animate ? { opacity: 1 } : {}}
-            transition={{ delay: 1.0, duration: 0.4 }}
-          >
-            {formatCurrency(revenue)}
-          </motion.span>
-          <span
-            className="text-white/40 text-[10px] block mt-0.5"
-            style={{ fontFamily: F.b }}
-          >
-            {"P\u0159\u00edjmy tento m\u011bs\u00edc"}
-          </span>
-          <motion.div
-            className="flex items-center gap-1 mt-1.5"
-            initial={{ opacity: 0 }}
-            animate={animate ? { opacity: 1 } : {}}
-            transition={{ delay: 1.5, duration: 0.4 }}
-          >
-            <ArrowUpIcon />
-            <span
-              className="text-[#22c55e] text-[10px]"
-              style={{ fontFamily: F.b }}
-            >
-              {"+12 % oproti minul\u00e9mu m\u011bs\u00edci"}
-            </span>
-          </motion.div>
-        </div>
-
-        {/* Active jobs list */}
-        <div className="px-4 py-2 flex flex-col gap-2">
-          {JOBS.map((job, i) => (
-            <motion.div
-              key={i}
-              className="bg-white/[0.04] border border-white/[0.08] rounded-lg px-3 py-2 flex items-center gap-2"
-              initial={{ opacity: 0, x: -20 }}
-              animate={
-                i < visibleJobs ? { opacity: 1, x: 0 } : { opacity: 0, x: -20 }
-              }
-              transition={{ duration: 0.35 }}
-            >
-              {/* Status dot */}
-              <div
-                className="w-2 h-2 rounded-full flex-shrink-0"
-                style={{ backgroundColor: job.dot }}
-              />
-              {/* Info */}
-              <div className="flex-1 min-w-0">
-                <span
-                  className="text-white text-[10px] block truncate"
-                  style={{ fontFamily: F.b }}
-                >
-                  {job.worker}
-                  {" \u2192 "}
-                  {job.customer}
-                </span>
-                <span
-                  className="text-white/50 text-[9px]"
-                  style={{ fontFamily: F.b }}
-                >
-                  {job.price}
-                </span>
-              </div>
-              {/* Badge */}
-              <span
-                className="text-[8px] font-semibold px-2 py-0.5 rounded-full flex-shrink-0"
-                style={{
-                  fontFamily: F.b,
-                  color: job.badgeColor,
-                  backgroundColor: job.badgeColor + "18",
-                  border: `1px solid ${job.badgeColor}33`,
-                }}
+        {/* Photo grid */}
+        <div className="px-4 py-3">
+          <div className="grid grid-cols-2 gap-2">
+            {[0, 1, 2, 3].map((i) => (
+              <motion.div
+                key={i}
+                initial={{ opacity: 0, scale: 0.8 }}
+                animate={
+                  i < visiblePhotos
+                    ? { opacity: 1, scale: 1 }
+                    : { opacity: 0.3, scale: 0.8 }
+                }
+                transition={{ duration: 0.3 }}
               >
-                {job.badge}
-              </span>
-            </motion.div>
-          ))}
+                <CameraIcon done={i < visiblePhotos} />
+              </motion.div>
+            ))}
+          </div>
+          <motion.span
+            className="text-[10px] block mt-1.5 text-center"
+            style={{ fontFamily: F.b, color: "#22c55e" }}
+            initial={{ opacity: 0 }}
+            animate={visiblePhotos >= 4 ? { opacity: 1 } : {}}
+            transition={{ duration: 0.3 }}
+          >
+            4/4 nahráno
+          </motion.span>
         </div>
 
-        {/* Stats row */}
+        {/* Invoice section */}
         <motion.div
-          className="flex justify-around px-4 py-3 mt-1 border-t border-white/[0.06]"
+          className="px-4 py-2 bg-white/[0.03] border-t border-white/[0.06]"
           initial={{ opacity: 0 }}
           animate={animate ? { opacity: 1 } : {}}
-          transition={{ delay: 3.5, duration: 0.5 }}
+          transition={{ delay: 2.2, duration: 0.4 }}
         >
-          <div className="flex items-center gap-1.5">
-            <ClipboardIcon />
+          <div className="flex items-center gap-1.5 mb-2">
+            <DocIcon />
             <span
-              className="text-white/60 text-[9px]"
-              style={{ fontFamily: F.b }}
+              className="text-white/70 text-[10px]"
+              style={{ fontFamily: F.h, fontWeight: 800 }}
             >
-              {"12 zak\u00e1zek"}
+              Faktura
             </span>
           </div>
-          <div className="flex items-center gap-1.5">
-            <PersonIcon />
-            <span
-              className="text-white/60 text-[9px]"
-              style={{ fontFamily: F.b }}
-            >
-              {"8 \u0159emesln\u00edk\u016f"}
-            </span>
-          </div>
-          <div className="flex items-center gap-1.5">
-            <StarIcon />
-            <span
-              className="text-white/60 text-[9px]"
-              style={{ fontFamily: F.b }}
-            >
-              {"4.8 hodnocen\u00ed"}
-            </span>
+          <div className="flex flex-col gap-1">
+            <div className="flex justify-between">
+              <span
+                className="text-white/50 text-[9px]"
+                style={{ fontFamily: F.b }}
+              >
+                Zednické práce
+              </span>
+              <span
+                className="text-white/50 text-[9px]"
+                style={{ fontFamily: F.b }}
+              >
+                2 800 Kč
+              </span>
+            </div>
+            <div className="flex justify-between">
+              <span
+                className="text-white/50 text-[9px]"
+                style={{ fontFamily: F.b }}
+              >
+                Spárovací profily
+              </span>
+              <span
+                className="text-white/50 text-[9px]"
+                style={{ fontFamily: F.b }}
+              >
+                350 Kč
+              </span>
+            </div>
+            <div className="h-px bg-white/[0.08] my-1" />
+            <div className="flex justify-between items-center">
+              <span
+                className="text-[10px]"
+                style={{ fontFamily: F.h, fontWeight: 800, color: "#DF0001" }}
+              >
+                Celkem: 3 150 Kč
+              </span>
+              <span
+                className="text-[8px] font-semibold px-2 py-0.5 rounded-full"
+                style={{
+                  fontFamily: F.b,
+                  color: "#22c55e",
+                  backgroundColor: "rgba(34,197,94,0.1)",
+                  border: "1px solid rgba(34,197,94,0.2)",
+                }}
+              >
+                Vystavena
+              </span>
+            </div>
           </div>
         </motion.div>
 
-        {/* Bottom bar (home indicator) */}
+        {/* Star rating */}
+        <motion.div
+          className="px-4 py-3 flex flex-col items-center gap-1.5"
+          initial={{ opacity: 0 }}
+          animate={animate ? { opacity: 1 } : {}}
+          transition={{ delay: 3.0, duration: 0.4 }}
+        >
+          <div className="flex gap-1">
+            {[0, 1, 2, 3, 4].map((i) => (
+              <motion.div
+                key={i}
+                initial={{ scale: 0.5, opacity: 0 }}
+                animate={
+                  i < ratingStars
+                    ? { scale: 1, opacity: 1 }
+                    : { scale: 0.5, opacity: 0.3 }
+                }
+                transition={{ duration: 0.25 }}
+              >
+                <StarFill filled={i < ratingStars} />
+              </motion.div>
+            ))}
+          </div>
+          <span
+            className="text-white/60 text-[10px]"
+            style={{ fontFamily: F.b }}
+          >
+            {(ratingNum / 10).toFixed(1)} / 5.0
+          </span>
+        </motion.div>
+
+        {/* Favorites */}
+        <motion.div
+          className="px-4 py-2 border-t border-white/[0.06] flex items-center gap-2 justify-center"
+          initial={{ opacity: 0, y: 10 }}
+          animate={animate ? { opacity: 1, y: 0 } : {}}
+          transition={{ delay: 4.0, duration: 0.4 }}
+        >
+          <HeartIcon filled={true} />
+          <span
+            className="text-white/60 text-[10px]"
+            style={{ fontFamily: F.b }}
+          >
+            Tomáš H. uložen do oblíbených
+          </span>
+        </motion.div>
+
+        {/* Bottom bar */}
         <div className="flex justify-center py-2">
           <div className="w-16 h-[4px] bg-white/10 rounded-full" />
         </div>
@@ -283,15 +324,13 @@ export default function LOSlide6Complete({ isActive }: BRollSlideProps) {
         animate={animate ? { opacity: 1 } : {}}
         transition={{ delay: 0.8, duration: 0.4 }}
       >
-        Telefon majitele / Admin panel
+        Telefon zákazníka
       </motion.span>
 
       {/* Slide description */}
       <SlideDescription
         animate={animate}
-        text={
-          "Majitel firmy vid\u00ed v re\u00e1ln\u00e9m \u010dase v\u0161echny zak\u00e1zky, stav \u0159emesln\u00edk\u016f a celkov\u00e9 p\u0159\u00edjmy. Kompletn\u00ed p\u0159ehled podnik\u00e1n\u00ed v jedn\u00e9 aplikaci."
-        }
+        text="Řemeslník označí práci za dokončenou a přiloží fotodokumentaci. Zákazník dostane fakturu na 3 150 Kč, ohodnotí řemeslníka a uloží si ho pro příště."
         delay={4.5}
       />
     </div>

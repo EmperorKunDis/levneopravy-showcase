@@ -81,11 +81,8 @@ export default function LevneOpravyPresenter({
       className="relative w-screen h-screen overflow-hidden"
       style={{
         backgroundColor: "#0a0a0a",
-        backgroundImage: `
-          linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
-          linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px)
-        `,
-        backgroundSize: "40px 40px",
+        backgroundImage: `radial-gradient(circle, rgba(223,0,1,0.08) 1px, transparent 1px)`,
+        backgroundSize: "12px 12px",
         fontFamily: "'Open Sans', sans-serif",
       }}
     >
@@ -103,30 +100,65 @@ export default function LevneOpravyPresenter({
         {/* Brand name */}
         <div
           style={{
-            fontFamily: "'Montserrat', sans-serif",
-            fontWeight: 800,
             fontSize: 14,
             letterSpacing: "1px",
             color: "rgba(255,255,255,0.7)",
           }}
         >
-          <span style={{ color: "rgba(255,255,255,0.5)", fontWeight: 700 }}>
+          <span
+            style={{
+              fontFamily: "'Open Sans', sans-serif",
+              fontWeight: 400,
+              color: "rgba(255,255,255,0.5)",
+            }}
+          >
             levné
           </span>
-          <span style={{ color: "#DF0001", fontWeight: 800 }}> OPRAVY</span>
+          <span
+            style={{
+              fontFamily: "'Montserrat', sans-serif",
+              fontWeight: 800,
+              color: "#DF0001",
+            }}
+          >
+            {" "}
+            OPRAVY
+          </span>
+          <span
+            style={{
+              fontSize: 8,
+              color: "rgba(255,255,255,0.2)",
+              marginLeft: 6,
+            }}
+          >
+            &amp; montážní SERVIS
+          </span>
         </div>
 
         {/* Slide counter */}
-        <div
-          style={{
-            fontFamily: "'Montserrat', sans-serif",
-            fontWeight: 700,
-            fontSize: 13,
-            color: "rgba(255,255,255,0.35)",
-            letterSpacing: "1px",
-          }}
-        >
-          {slideNumber}/{totalSlides}
+        <div style={{ textAlign: "right" }}>
+          <div
+            style={{
+              fontFamily: "'Montserrat', sans-serif",
+              fontWeight: 700,
+              fontSize: 13,
+              color: "rgba(255,255,255,0.35)",
+              letterSpacing: "1px",
+            }}
+          >
+            {slideNumber}/{totalSlides}
+          </div>
+          <div
+            style={{
+              fontSize: 9,
+              color: "rgba(255,255,255,0.2)",
+              textTransform: "uppercase",
+              letterSpacing: "2px",
+              marginTop: 2,
+            }}
+          >
+            MVP SHOWCASE
+          </div>
         </div>
       </div>
 
@@ -160,6 +192,7 @@ export default function LevneOpravyPresenter({
               borderRadius: "50%",
               backgroundColor:
                 i === index ? "#DF0001" : "rgba(255,255,255,0.2)",
+              boxShadow: i === index ? "0 0 8px rgba(223,0,1,0.4)" : "none",
               border: "none",
               cursor: "pointer",
               padding: 0,
@@ -197,7 +230,7 @@ export default function LevneOpravyPresenter({
             letterSpacing: "1px",
             border: "none",
             borderRadius: 0,
-            padding: "12px 24px",
+            padding: "16px 30px",
             cursor: "pointer",
           }}
           onMouseEnter={(e) => {
